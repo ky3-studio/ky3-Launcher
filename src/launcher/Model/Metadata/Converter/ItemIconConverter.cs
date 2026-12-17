@@ -25,12 +25,17 @@ internal sealed partial class ItemIconConverter : ValueConverter<string, Uri>, I
         {
             return RelicIconConverter.IconNameToUri(name);
         }
-
+        
         if (name.StartsWith("UI_EquipIcon_", StringComparison.Ordinal))
         {
             return EquipIconConverter.IconNameToUri(name);
         }
-
+        
+        if (name.StartsWith("UI_Beyd_", StringComparison.Ordinal))
+        {
+            return StaticResourcesEndpoints.StaticRaw("BeyondItemIcon", $"{name}.png").ToUri();
+        }
+        
         return StaticResourcesEndpoints.StaticRaw("ItemIcon", $"{name}.png").ToUri();
     }
 

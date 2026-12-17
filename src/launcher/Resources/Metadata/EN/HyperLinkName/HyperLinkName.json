@@ -580,6 +580,51 @@
     "Description": "Alyosha's trusted hunting hound and companion, which can be summoned to the field using the Elemental Burst <color=#FFD780FF>Hunter's Advance</color>.\nPeriodically moves close to an opponent to maul them, and activate any existing <color=#FFD780FF>Hunter's Marks</color>."
   },
   {
+    "Id": 11490001,
+    "Name": "Blessed",
+    "Description": "When Anastasya uses her Elemental Skill <color=#FFD780FF>Polestar's Divine Judgment</color>, she unleashes her power in different ways and gains a different Blessing depending on whether the skill is tapped or held.\n·<color=#FFD780FF>Tap</color>: Gains the Blessing of <color=#FFD780FF>Love</color>;\n·<color=#FFD780FF>Hold</color>: Gains the Blessing of <color=#FFD780FF>Honor</color>.\n\nEach Blessing allows Anastasya to use a different Elemental Burst and wield the power of <color=#FFD780FF>Sealing</color> differently.\nAnastasya always holds the Blessing of <color=#FFD780FF>Love</color> when she does not hold the Blessing of <color=#FFD780FF>Honor</color>."
+  },
+  {
+    "Id": 11490002,
+    "Name": "Seal",
+    "Description": "A special state applied to characters when Anastasya uses her Elemental Burst. Characters in the Sealed state cannot be actively switched in.\nThe initial Sealing duration matches the duration of the corresponding Elemental Burst. Its remaining duration can be reduced through specific means.\n\nAnastasya's <color=#FFD780FF>Blessing</color> determines which Elemental Burst she uses and how she wields the power of Sealing:\n·<color=#FFD780FF>Love</color>: Anastasya Seals herself when she switches off-field. Stellar Glimmer reaction DMG dealt by any nearby party member can reduce the remaining duration of her Sealed state. For a limited time after her Sealed state ends, actively switching Anastasya in triggers the special Unsealing Elemental Skill <color=#FFD780FF>Palestar Edict: Triumph</color>;\n·<color=#FFD780FF>Honor</color>: Anastasya Seals up to 3 other party members. Anastasya can reduce the remaining duration of Sealing by using Normal Attacks. For a limited time after a character's Sealed state ends, selecting that character for the first time triggers the special Unsealing Elemental Skill <color=#FFD780FF>Palestar Edict: Doom</color> instead of switching them in."
+  },
+  {
+    "Id": 11490003,
+    "Name": "Palestar Edict: Triumph",
+    "Description": "A special Elemental Skill triggered by switching Anastasya in after her own Sealed state ends. Deals <color=#99FFFFFF>AoE Cryo DMG</color> to nearby opponents. This DMG is considered Stellar-Conduct reaction DMG.\n<color=#FFD780FF>Radiance: Stellar Glimmer</color>: The aforementioned DMG is instead dealt as <color=#99FFFFFF>AoE Cryo DMG</color> that is considered DMG from the corresponding Stellar Glimmer reaction."
+  },
+  {
+    "Id": 11490004,
+    "Name": "Palestar Edict: Doom",
+    "Description": "For a limited time after another party member's Sealed state ends, selecting that character for the first time triggers this special Elemental Skill instead of switching them in.\n<color=#FFD780FF>Palestar Edict: Doom</color> has 3 stages, performed in sequence by selecting the corresponding characters for the first time or pressing the Elemental Skill.\n·Stage 1: Performs a series of slashes with the <color=#FFD780FF>Blessed Spear: Dolgomernoye</color>, dealing multiple instances of <color=#99FFFFFF>AoE Cryo DMG</color> that cannot be overridden by other Elemental Infusions and are considered Elemental Skill DMG, followed by a final instance of <color=#99FFFFFF>AoE Cryo DMG</color> that is considered Stellar-Conduct reaction DMG;\n·Stage 2: Performs a slash, dealing <color=#99FFFFFF>AoE Cryo DMG</color> that is considered Stellar-Conduct reaction DMG;\n·Stage 3: Fires the <color=#FFD780FF>Blessed Spear</color> as an arrow, dealing greater <color=#99FFFFFF>AoE Cryo DMG</color> considered Stellar-Conduct reaction DMG and ending the temporary freeze on Blessed's duration.\n\n<color=#FFD780FF>Radiance: Stellar Glimmer</color>: The Stellar-Conduct reaction DMG described above is instead dealt as <color=#99FFFFFF>AoE Cryo DMG</color> considered DMG from the corresponding Stellar Glimmer reaction."
+  },
+  {
+    "Id": 11490005,
+    "Name": "Freeze",
+    "Description": "A special mechanic. Pauses an effect's duration, preventing it from counting down until the effect that triggered the freeze ends."
+  },
+  {
+    "Id": 11470001,
+    "Name": "Will to Cleanse",
+    "Description": "While the <color=#FFD780FF>Storm Anchor</color> is present, Danica accumulates <color=#FFD780FF>Will to Cleanse</color> in the following ways:\n· While off the field, Danica gains 50 Will to Cleanse when the active party member's <color=#FFACFFFF>Electro</color> or <color=#99FFFFFF>Cryo</color> attacks hit an opponent. This effect can be triggered once every 0.1s;\n· While on the field, Danica gains 25 Will to Cleanse when her Normal Attacks using the <color=#FFD780FF>Storm Anchor</color> hit an opponent. Each attack in her Normal Attack sequence can grant Will to Cleanse this way only once.\n\nAdditionally, in <color=#FFD780FF>Maid: Royal Guard</color> form, Danica can only gain Will to Cleanse when <color=#FFACFFFF>Electro</color> or <color=#99FFFFFF>Cryo</color> attacks from active characters (Danica excluded) hit an opponent; in <color=#FFD780FF>Maid: Cleaner</color> form, she can only gain Will to Cleanse by hitting opponents with Normal Attacks using the <color=#FFD780FF>Storm Anchor</color>.\n\nDanica can consume all her Will to Cleanse once it reaches the maximum of 100 to use a special Elemental Skill and enter the corresponding <color=#FFD780FF>Attendant Form</color>. The Skill and form depend on whether or not she is on the field."
+  },
+  {
+    "Id": 11470002,
+    "Name": "Will to Protect",
+    "Description": "A special Elemental Skill used when Danica is switched in from off-field with maximum <color=#FFD780FF>Will to Cleanse</color>.\nDeals <color=#FFACFFFF>AoE Electro DMG</color> that is considered Stellar-Conduct reaction DMG, resets the duration of the <color=#FFD780FF>Storm Anchor</color>, and creates a Royal Aegis. The shield's DMG Absorption scales with Danica's ATK and has 250% effectiveness against <color=#FFACFFFF>Electro DMG</color>. It lasts until Danica leaves <color=#FFD780FF>Maid: Royal Guard</color> form."
+  },
+  {
+    "Id": 11470003,
+    "Name": "Will to Purge",
+    "Description": "A special Elemental Skill Danica can use while on the field with maximum <color=#FFD780FF>Will to Cleanse</color>.\nDeals <color=#FFACFFFF>AoE Electro DMG</color> that is considered Stellar-Conduct reaction DMG."
+  },
+  {
+    "Id": 11470004,
+    "Name": "Attendant Form",
+    "Description": "Danica enters the corresponding special form after using a special Elemental Skill at maximum <color=#FFD780FF>Will to Cleanse</color>.\nDanica enters <color=#FFD780FF>Maid: Royal Guard</color> form after using the special Elemental Skill <color=#FFD780FF>Will to Protect</color> when switched in.\nDanica enters <color=#FFD780FF>Maid: Cleaner</color> form after using the special Elemental Skill <color=#FFD780FF>Will to Purge</color> while on the field.\nWhile she is in an <color=#FFD780FF>Attendant Form</color>, Danica will not be able to enter the other <color=#FFD780FF>Attendant Form</color> while the current <color=#FFD780FF>Storm Anchor</color> remains active.\n\n<color=#FFD780FF>Maid: Royal Guard</color>: Resets the duration of the <color=#FFD780FF>Storm Anchor</color> upon entering this form.\n<color=#FFD780FF>Maid: Cleaner</color>: Each use of the special Elemental Skill <color=#FFD780FF>Will to Purge</color> while in this form causes Danica's Normal Attack sequence using the <color=#FFD780FF>Storm Anchor</color> to skip 1 attack in the sequence, up to the first 3 attacks in the sequence. After 5 uses of the special Elemental Skill <color=#FFD780FF>Will to Purge</color>, the <color=#FFD780FF>Storm Anchor</color> is destroyed, causing Danica to leave this form."
+  },
+  {
     "Id": 11370001,
     "Name": "Direct-Fire Mortar: Point-Blank Bombardment",
     "Description": "Valeriy's special Charged Attack. Using a Charged Attack while he has at least 40 <color=#FFD780FF>Impact Momentum</color> consumes all <color=#FFD780FF>Impact Momentum</color> to unleash this special Charged Attack instead, dealing <color=#FFACFFFF>AoE Electro DMG</color> in front of him and granting 15 stacks of <color=#FFD780FF>Offensive Directive</color>.\nWhen this special Charged Attack is used again, the <color=#FFD780FF>Offensive Directive</color> stack count will be refreshed.\nWithin 0.8s after using the Elemental Skill <color=#FFD780FF>Active Defense: Bastion Charge</color> or the Elemental Burst <color=#FFD780FF>Focused Fire: Lightning Salvo</color>, if Valeriy has at least 40 <color=#FFD780FF>Impact Momentum</color>, the next Normal Attack he uses will be converted to the special Charged Attack <color=#FFD780FF>Direct-Fire Mortar: Point-Blank Bombardment</color>."

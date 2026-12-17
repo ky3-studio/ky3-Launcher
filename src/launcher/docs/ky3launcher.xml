@@ -4,24 +4,15 @@
         <name>ky3launcher</name>
     </assembly>
     <members>
+        <member name="M:Launcher.App.LogConsoleBanner(System.String)">
+            <summary>
+            <para><b>Message:</b> {Banner}</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
         <member name="M:Launcher.App.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.App.GetXamlType(System.Type)">
-            <summary>
-            GetXamlType(Type)
-            </summary>
-        </member>
-        <member name="M:Launcher.App.GetXamlType(System.String)">
-            <summary>
-            GetXamlType(String)
-            </summary>
-        </member>
-        <member name="M:Launcher.App.GetXmlnsDefinitions">
-            <summary>
-            GetXmlnsDefinitions()
             </summary>
         </member>
         <member name="F:Launcher.Core.DependencyInjection.Annotation.HttpClient.HttpClientConfiguration.Default">
@@ -54,6 +45,30 @@
             HoyoPlay 登录请求配置
             </summary>
         </member>
+        <member name="M:Launcher.Core.DependencyInjection.DependencyInjection.LogSystemCulture(Microsoft.Extensions.Logging.ILogger,System.Globalization.CultureInfo)">
+            <summary>
+            <para><b>Message:</b> System Culture: {System}</para>
+            <para><b>Level:</b> Debug</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Core.DependencyInjection.DependencyInjection.LogCurrentCulture(Microsoft.Extensions.Logging.ILogger,System.Globalization.CultureInfo)">
+            <summary>
+            <para><b>Message:</b> Current Culture: {Current}</para>
+            <para><b>Level:</b> Debug</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Core.DependencyInjection.ServiceCollectionExtension.LogPerformingMigrations(Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            <para><b>Message:</b> [Database] Performing AppDbContext Migrations</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Core.Diagnostics.MeasureExecutionTokenLog.LogExecutionTime(Microsoft.Extensions.Logging.ILogger,System.String,System.Double)">
+            <summary>
+            <para><b>Message:</b> {Caller} took {Time} ms</para>
+            <para><b>Level:</b> Debug</para>
+            </summary>
+        </member>
         <member name="M:Launcher.Core.ExceptionService.ExceptionHandling.KillProcessOnDbExceptionNoThrow(System.Exception)">
             <summary>
             Kill the current process if the exception is or has a DbException.
@@ -61,6 +76,18 @@
             </summary>
             <param name="exception">Incoming exception</param>
             <returns>Unwrapped DbException or original exception</returns>
+        </member>
+        <member name="M:Launcher.Core.ExceptionService.ExceptionHandling.LogXamlBindingFailed(System.String)">
+            <summary>
+            <para><b>Message:</b> XAML Binding Failed:{Message}</para>
+            <para><b>Level:</b> Critical</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Core.ExceptionService.ExceptionHandling.LogXamlResourceReferenceFailed(System.String)">
+            <summary>
+            <para><b>Message:</b> XAML Resource Reference Failed:{Message}</para>
+            <para><b>Level:</b> Critical</para>
+            </summary>
         </member>
         <member name="M:Launcher.Core.Gen2GcCallback.Register(System.Func{System.Boolean})">
             <summary>
@@ -96,6 +123,24 @@
             <see langword="true"/> if it's a SSD,
             otherwise <see langword="false"/>
             </returns>
+        </member>
+        <member name="M:Launcher.Core.LifeCycle.InterProcess.PrivateNamedPipeServer.LogPipeSessionCreated">
+            <summary>
+            <para><b>Message:</b> Pipe session created</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Core.LifeCycle.InterProcess.PrivateNamedPipeServer.LogPipePacket(Launcher.Core.LifeCycle.InterProcess.PipePacketType,Launcher.Core.LifeCycle.InterProcess.PipePacketCommand)">
+            <summary>
+            <para><b>Message:</b> Pipe packet: [Type:{Type}] [Command:{Command}]</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Core.LifeCycle.InterProcess.PrivateNamedPipeServer.LogRedirectActivation(Launcher.Core.LifeCycle.LauncherActivationKind,System.String)">
+            <summary>
+            <para><b>Message:</b> Redirect activation: [Kind:{Kind}] [Arguments:{Arguments}]</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
         </member>
         <member name="M:Launcher.Core.Logging.BreadcrumbFactory.CreateDefault(System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},Sentry.BreadcrumbLevel)">
             <summary>
@@ -625,6 +670,18 @@
         </member>
         <member name="M:Launcher.Migrations.DailyNoteWeekActiveProgress.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
             <inheritdoc />
+        </member>
+        <member name="M:Launcher.Model.Entity.Database.AppDbContext.LogContextCreated(Microsoft.Extensions.Logging.ILogger,Microsoft.EntityFrameworkCore.DbContextId)">
+            <summary>
+            <para><b>Message:</b> AppDbContext::{ContextId} created</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Model.Entity.Database.AppDbContext.LogContextDisposed(Microsoft.Extensions.Logging.ILogger,Microsoft.EntityFrameworkCore.DbContextId)">
+            <summary>
+            <para><b>Message:</b> AppDbContext::{ContextId} disposed</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
         </member>
         <member name="T:Launcher.Model.Entity.Database.AppDbContextDesignTimeFactory">
             <summary>
@@ -1828,6 +1885,30 @@
             武器 Id
             </summary>
         </member>
+        <member name="M:Launcher.Service.Achievement.AchievementRepositoryOperation.LogPerformMergeOperation(System.Guid,System.Boolean)">
+            <summary>
+            <para><b>Message:</b> Perform merge operation for [Archive: {Id}], [Aggressive: {Aggressive}]</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Service.Achievement.AchievementRepositoryOperation.LogMergeOperationComplete(System.Int32,System.Int32)">
+            <summary>
+            <para><b>Message:</b> Merge operation complete, [Add: {Add}], [Update: {Update}]</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Service.Achievement.AchievementRepositoryOperation.LogPerformOverwriteOperation(System.Guid)">
+            <summary>
+            <para><b>Message:</b> Perform Overwrite Operation for [Archive: {Id}]</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Service.Achievement.AchievementRepositoryOperation.LogOverwriteOperationComplete(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            <para><b>Message:</b> Overwrite Operation Complete, Add: {Add}, Update: {Update}, Remove: {Remove}</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
         <member name="P:Launcher.Service.Announcement.AnnouncementRegex.XmlTimeTagRegex">
             <remarks>
             Pattern:<br/>
@@ -2011,6 +2092,36 @@
             </code>
             </remarks>
         </member>
+        <member name="M:Launcher.Service.Game.Package.PackageConverter.LogBackingFile(System.String,System.String)">
+            <summary>
+            <para><b>Message:</b> Backing file from:{Src} to:{Dst}</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Service.Game.Package.PackageConverter.LogRestoringFile(System.String,System.String)">
+            <summary>
+            <para><b>Message:</b> Restoring file from:{Src} to:{Dst}</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Service.Metadata.MetadataService.LogBundledMetadataFileNotFound(System.String)">
+            <summary>
+            <para><b>Message:</b> Bundled metadata file not found: {FileName}</para>
+            <para><b>Level:</b> Warning</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Service.Metadata.MetadataService.LogBundledMetadataCorrupted(System.Exception,System.String)">
+            <summary>
+            <para><b>Message:</b> Bundled metadata corrupted: {FileName}</para>
+            <para><b>Level:</b> Error</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Service.Metadata.MetadataService.LogBundledScatteredMetadataNotFound(System.String)">
+            <summary>
+            <para><b>Message:</b> Bundled scattered metadata not found: {StrategyName}</para>
+            <para><b>Level:</b> Warning</para>
+            </summary>
+        </member>
         <member name="P:Launcher.Service.Notification.TextReadingTime.ChineseRegex">
             <remarks>
             Pattern:<br/>
@@ -2067,16 +2178,6 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Shell.NotifyIconContextMenu.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Shell.NotifyIconContextMenu.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Windowing.XamlWindowSubclass.OnSubclassProcedure(Launcher.Win32.Foundation.HWND,System.UInt32,Launcher.Win32.Foundation.WPARAM,Launcher.Win32.Foundation.LPARAM,System.Runtime.InteropServices.GCHandle{Launcher.UI.Windowing.XamlWindowSubclass},Launcher.Win32.Foundation.LRESULT*)">
             <returns>Whether to call DefSubclassProc</returns>
         </member>
@@ -2110,16 +2211,6 @@
         <member name="M:Launcher.UI.Xaml.Control.LayoutSwitch.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.Control.LayoutSwitch.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.Control.LayoutSwitch.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.Control.Layout.UniformStaggeredLayout.InitializeForContextCore(Microsoft.UI.Xaml.Controls.VirtualizingLayoutContext)">
@@ -2192,29 +2283,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Card.AchievementCard.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Card.AchievementCard.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Card.DailyNoteCard.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Card.DailyNoteCard.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Card.DailyNoteCard.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Card.LaunchGameCard.InitializeComponent">
@@ -2222,29 +2293,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Card.LaunchGameCard.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Card.LaunchGameCard.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Card.SignInCard.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Card.SignInCard.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Card.SignInCard.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.AchievementArchiveCreateDialog.InitializeComponent">
@@ -2252,44 +2303,14 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.AchievementArchiveCreateDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.AchievementArchiveCreateDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.AchievementImportDialog.InitializeComponent">
             <summary>
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.AchievementImportDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.AchievementImportDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateAvatarDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateAvatarDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateAvatarDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="T:Launcher.UI.Xaml.View.Dialog.CultivateAvatarLevelItem">
@@ -2341,29 +2362,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateLevelDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateLevelDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateProjectDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateProjectDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateProjectDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateWeaponDialog.InitializeComponent">
@@ -2371,29 +2372,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateWeaponDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateWeaponDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateWeaponLevelDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateWeaponLevelDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.CultivateWeaponLevelDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="T:Launcher.UI.Xaml.View.Dialog.CultivateWeaponLevelItem">
@@ -2410,29 +2391,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.DailyNoteNotificationDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.DailyNoteNotificationDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.DailyNoteWebhookDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.DailyNoteWebhookDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.DailyNoteWebhookDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.GachaLogRefreshProgressDialog.InitializeComponent">
@@ -2440,29 +2401,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.GachaLogRefreshProgressDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.GachaLogRefreshProgressDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.GachaLogUrlDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.GachaLogUrlDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.GachaLogUrlDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.GamePackageOperationDialog.InitializeComponent">
@@ -2470,29 +2411,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.GamePackageOperationDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.GamePackageOperationDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.GeetestCustomUrlDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.GeetestCustomUrlDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.GeetestCustomUrlDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameAccountNameDialog.InitializeComponent">
@@ -2500,29 +2421,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameAccountNameDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameAccountNameDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameCleanResourceDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameCleanResourceDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameCleanResourceDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameConfigurationFixDialog.InitializeComponent">
@@ -2530,29 +2431,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameConfigurationFixDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameConfigurationFixDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameInstallGameDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameInstallGameDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGameInstallGameDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGamePackageConvertDialog.InitializeComponent">
@@ -2560,29 +2441,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGamePackageConvertDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.LaunchGamePackageConvertDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.ReconfirmDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.ReconfirmDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.ReconfirmDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.ThirdPartyToolDialog.InitializeComponent">
@@ -2590,29 +2451,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.ThirdPartyToolDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.ThirdPartyToolDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.UIGFExportDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UIGFExportDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UIGFExportDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.UserAccountPasswordDialog.InitializeComponent">
@@ -2620,44 +2461,14 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserAccountPasswordDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserAccountPasswordDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.UserAccountVerificationDialog.InitializeComponent">
             <summary>
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserAccountVerificationDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserAccountVerificationDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.UserDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="P:Launcher.UI.Xaml.View.Dialog.UserMobileCaptchaDialog.MobilePhoneRegex">
@@ -2675,29 +2486,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserMobileCaptchaDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserMobileCaptchaDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Dialog.UserQRCodeDialog.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserQRCodeDialog.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Dialog.UserQRCodeDialog.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.GuideView.InitializeComponent">
@@ -2705,29 +2496,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.GuideView.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.GuideView.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.InfoBarView.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.InfoBarView.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.InfoBarView.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.MainView.InitializeComponent">
@@ -2735,29 +2506,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.MainView.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.MainView.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.AchievementPage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.AchievementPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.AchievementPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.AnnouncementPage.InitializeComponent">
@@ -2765,39 +2516,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.AnnouncementPage.UnloadObject(Microsoft.UI.Xaml.DependencyObject)">
-            <summary>
-            UnloadObject(DependencyObject)
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.AnnouncementPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.AnnouncementPage.DisconnectUnloadedObject(System.Int32)">
-            <summary>
-            DisconnectUnloadedObject(int connectionId)
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.AnnouncementPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.AvatarPropertyPage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.AvatarPropertyPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.AvatarPropertyPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.CultivationPage.InitializeComponent">
@@ -2805,29 +2526,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.CultivationPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.CultivationPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.DailyNotePage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.DailyNotePage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.DailyNotePage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.EmotionIconPage.InitializeComponent">
@@ -2835,29 +2536,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.EmotionIconPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.EmotionIconPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.GachaLogPage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.GachaLogPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.GachaLogPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.HardChallengePage.InitializeComponent">
@@ -2865,29 +2546,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.HardChallengePage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.HardChallengePage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.InventoryPage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.InventoryPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.InventoryPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.LauncherHomePage.InitializeComponent">
@@ -2895,29 +2556,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.LauncherHomePage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.LauncherHomePage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.LaunchGamePage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.LaunchGamePage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.LaunchGamePage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.RoleCombatPage.InitializeComponent">
@@ -2925,29 +2566,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.RoleCombatPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.RoleCombatPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.SettingPage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.SettingPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.SettingPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.SignInPage.InitializeComponent">
@@ -2955,29 +2576,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.SignInPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.SignInPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.SpiralAbyssRecordPage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.SpiralAbyssRecordPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.SpiralAbyssRecordPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.UserPage.InitializeComponent">
@@ -2985,29 +2586,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.UserPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.UserPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.WikiArchonQuestPage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WikiArchonQuestPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WikiArchonQuestPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.WikiAvatarPage.InitializeComponent">
@@ -3015,29 +2596,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WikiAvatarPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WikiAvatarPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.WikiFoodPage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WikiFoodPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WikiFoodPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Page.WikiWeaponPage.InitializeComponent">
@@ -3045,29 +2606,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WikiWeaponPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WikiWeaponPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Page.WishCountdownPage.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WishCountdownPage.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Page.WishCountdownPage.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Specialized.BaseValueSlider.InitializeComponent">
@@ -3075,44 +2616,14 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.BaseValueSlider.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.BaseValueSlider.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Specialized.CountdownCard.InitializeComponent">
             <summary>
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.CountdownCard.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.CountdownCard.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Specialized.DescParamComboBox.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.DescParamComboBox.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.DescParamComboBox.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="T:Launcher.UI.Xaml.View.Specialized.LaunchGameResourceExpander">
@@ -3130,29 +2641,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.LaunchGameResourceExpander.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.LaunchGameResourceExpander.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Specialized.SkillPivot.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.SkillPivot.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.SkillPivot.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Specialized.SophonProgressBar.InitializeComponent">
@@ -3160,29 +2651,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.SophonProgressBar.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.SophonProgressBar.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Specialized.StatisticsCard.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.StatisticsCard.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Specialized.StatisticsCard.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.UserView.InitializeComponent">
@@ -3190,29 +2661,9 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.UserView.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.UserView.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Window.ExceptionWindow.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.ExceptionWindow.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.ExceptionWindow.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="M:Launcher.UI.Xaml.View.Window.GuideWindow.InitializeComponent">
@@ -3220,44 +2671,14 @@
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.GuideWindow.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.GuideWindow.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Window.IdentifyMonitorWindow.InitializeComponent">
             <summary>
             InitializeComponent()
             </summary>
         </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.IdentifyMonitorWindow.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.IdentifyMonitorWindow.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
-            </summary>
-        </member>
         <member name="M:Launcher.UI.Xaml.View.Window.MainWindow.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.MainWindow.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.MainWindow.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="P:Launcher.UI.Xaml.View.Window.WebView2.AnnouncementWebView2ContentProvider.StyleRegex">
@@ -3286,16 +2707,6 @@
         <member name="M:Launcher.UI.Xaml.View.Window.WebView2.WebView2Window.InitializeComponent">
             <summary>
             InitializeComponent()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.WebView2.WebView2Window.Connect(System.Int32,System.Object)">
-            <summary>
-            Connect()
-            </summary>
-        </member>
-        <member name="M:Launcher.UI.Xaml.View.Window.WebView2.WebView2Window.GetBindingConnector(System.Int32,System.Object)">
-            <summary>
-            GetBindingConnector(int connectionId, object target)
             </summary>
         </member>
         <member name="T:Launcher.ViewModel.Abstraction.ViewModel">
@@ -3521,6 +2932,12 @@
         <member name="P:Launcher.ViewModel.Game.GamePackageOperationViewModel.InstallRemainingTime">
             <inheritdoc/>
         </member>
+        <member name="M:Launcher.ViewModel.Game.GamePackageOperationViewModel.LogDownloadInfo(System.Double,System.TimeSpan,System.String)">
+            <summary>
+            <para><b>Message:</b> Download Info: [{Bytes}KB|{Duration}|{Speed}]</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
         <member name="T:Launcher.ViewModel.Game.GamePackageViewModel">
             <inheritdoc/>
         </member>
@@ -3717,6 +3134,24 @@
         </member>
         <member name="P:Launcher.ViewModel.Wiki.WikiWeaponViewModel.WeaponStory">
             <inheritdoc/>
+        </member>
+        <member name="M:Launcher.Web.Bridge.MiHoYoJSBridge.LogExecuteScript(System.Guid,System.String,System.String)">
+            <summary>
+            <para><b>Message:</b> [{Id}][ExecuteScript: {Callback}] {Payload}</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Web.Bridge.MiHoYoJSBridge.LogRawMessage(System.Guid,System.String)">
+            <summary>
+            <para><b>Message:</b> [{Id}][OnRawMessage] {Message}</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:Launcher.Web.Bridge.MiHoYoJSBridge.LogOnMessage(System.String,System.Text.Json.JsonElement,System.String)">
+            <summary>
+            <para><b>Message:</b> [OnMessage] Method: {Method}, Payload: {Payload}, Callback: {Callback}</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
         </member>
         <member name="T:Launcher.Web.Endpoint.Hoyolab.IApiEndpoints">
             <summary>
@@ -4708,26 +4143,6 @@
         <member name="F:Launcher.Web.Response.KnownReturnCode.CODE10104">
             <summary>
             实时便笺
-            </summary>
-        </member>
-        <member name="T:Launcher.launcher_XamlTypeInfo.XamlMetaDataProvider">
-            <summary>
-            Main class for providing metadata for the app or library
-            </summary>
-        </member>
-        <member name="M:Launcher.launcher_XamlTypeInfo.XamlMetaDataProvider.GetXamlType(System.Type)">
-            <summary>
-            GetXamlType(Type)
-            </summary>
-        </member>
-        <member name="M:Launcher.launcher_XamlTypeInfo.XamlMetaDataProvider.GetXamlType(System.String)">
-            <summary>
-            GetXamlType(String)
-            </summary>
-        </member>
-        <member name="M:Launcher.launcher_XamlTypeInfo.XamlMetaDataProvider.GetXmlnsDefinitions">
-            <summary>
-            GetXmlnsDefinitions()
             </summary>
         </member>
         <member name="P:Launcher.Resource.Localization.SHRegex.ModelMetadataMaterialLocalSpecialtyRegex">

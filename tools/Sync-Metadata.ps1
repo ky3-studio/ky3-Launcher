@@ -14,19 +14,33 @@ if (-not (Test-Path (Join-Path $Repo 'Genshin'))) { throw "Snap.Metadata not fou
 $stats = @{ Same = 0; Updated = 0; Added = 0; Orphan = 0; Mismatch = 0 }
 $changed = New-Object System.Collections.Generic.List[string]
 $orphans = New-Object System.Collections.Generic.List[string]
+$latin1 = [Text.Encoding]::GetEncoding(28591)
+function ConvertTo-Lf([string]$Path) { $latin1.GetString([IO.File]::ReadAllBytes($Path)).Replace("`r`n", "`n") }
+function Get-BytesHash([byte[]]$Bytes) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { [BitConverter]::ToString($sha.ComputeHash($Bytes)).Replace('-', '') } finally { $sha.Dispose() }
+}
 
 function Sync-One([string]$Src, [string]$Rel, [string]$DstRoot) {
     $target = Join-Path $DstRoot $Rel
     $srcHash = (Get-FileHash $Src -Algorithm SHA256).Hash
     if (Test-Path $target) {
         if ((Get-FileHash $target -Algorithm SHA256).Hash -eq $srcHash) { $script:stats.Same++; return }
+        $text = ConvertTo-Lf $Src
+        if ((ConvertTo-Lf $target) -ceq $text) { $script:stats.Same++; return }
         $kind = 'Updated'
     } else {
+        $text = ConvertTo-Lf $Src
         $kind = 'Added'
     }
     if (-not $Check) {
         New-Item (Split-Path $target) -ItemType Directory -Force | Out-Null
-        Copy-Item $Src $target -Force
+        $bytes = $latin1.GetBytes($text)
+        [IO.File]::WriteAllBytes($target, $bytes)
+        if ((Get-FileHash $target -Algorithm SHA256).Hash -ne (Get-BytesHash $bytes)) {
+            $script:stats.Mismatch++
+            Write-Warning "post-write mismatch: $Rel"
+        }
     }
     $script:stats[$kind]++
     $script:changed.Add(('{0,-7} {1}' -f $kind, $Rel))
@@ -57,20 +71,6 @@ foreach ($lang in $Langs) {
             if (-not $srcRel.Contains($rel)) {
                 $script:stats.Orphan++
                 $script:orphans.Add("$lang\$rel")
-            }
-        }
-    }
-
-    if (-not $Check) {
-        foreach ($rel in $srcRel) {
-            $srcFile = Join-Path $srcRoot $rel
-            if ($rel -match '^[^\\]+\\[^\\]+$' -and -not (Test-Path $srcFile)) {
-                $srcFile = Join-Path $srcRoot ($rel.Split('\')[1])
-            }
-            $target = Join-Path $dstRoot $rel
-            if ((Get-FileHash $srcFile -Algorithm SHA256).Hash -ne (Get-FileHash $target -Algorithm SHA256).Hash) {
-                $script:stats.Mismatch++
-                Write-Warning "post-copy mismatch: $lang\$rel"
             }
         }
     }

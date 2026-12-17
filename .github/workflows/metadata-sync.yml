@@ -34,16 +34,21 @@ jobs:
           $out = pwsh -NoProfile -ExecutionPolicy Bypass -File ./tools/Sync-Metadata.ps1 -Repo $meta *>&1 | Out-String
           $out | Write-Host
           $head = git -C $meta log -1 --format='%h %s'
-          $changed = if (git status --porcelain -- src/launcher/Resources/Metadata) { 'yes' } else { 'no' }
+          $status = git status --porcelain -- src/launcher/Resources/Metadata
+          $changed = if ($status) { 'yes' } else { 'no' }
           "changed=$changed" >> $env:GITHUB_OUTPUT
           "head=$head" >> $env:GITHUB_OUTPUT
+          # Keep the checkout clean: with an untracked file in the work tree git reports
+          # "untracked files present" instead of "nothing to commit, working tree clean",
+          # and create-pull-request treats a no-change run as an error.
+          $bodyPath = Join-Path $env:RUNNER_TEMP 'pr-body.md'
           @(
             "Automated sync from SnapHutaoRemasteringProject/Snap.Metadata at $head.",
             '',
             '```',
             $out.TrimEnd(),
             '```'
-          ) | Set-Content -Path pr-body.md -Encoding utf8
+          ) | Set-Content -Path $bodyPath -Encoding utf8
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -70,7 +75,7 @@ jobs:
           branch: bot/metadata-sync
           title: Sync Genshin metadata from Snap.Metadata
           commit-message: Sync Genshin metadata from Snap.Metadata
-          body-path: pr-body.md
+          body-path: ${{ runner.temp }}/pr-body.md
           add-paths: src/launcher/Resources/Metadata
           delete-branch: true
 

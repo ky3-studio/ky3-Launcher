@@ -43,18 +43,15 @@ jobs:
 
       - name: Generate coverage report
         if: success() && github.event_name == 'pull_request'
-        uses: irongut/CodeCoverageSummary@v1.3.0
-        with:
-          filename: coverage/**/coverage.cobertura.xml
-          badge: true
-          format: markdown
-          output: both
+        run: |
+          dotnet tool install --tool-path ./tools dotnet-reportgenerator-globaltool
+          ./tools/reportgenerator -reports:"coverage/**/coverage.cobertura.xml" -targetdir:"coverage/report" -reporttypes:"MarkdownSummaryGithub"
 
       - name: Add coverage PR comment
         if: success() && github.event_name == 'pull_request'
         uses: marocchino/sticky-pull-request-comment@v3
         with:
-          path: code-coverage-results.md
+          path: coverage/report/SummaryGithub.md
 
       - name: Upload build artifacts
         if: success() && github.event_name == 'push'

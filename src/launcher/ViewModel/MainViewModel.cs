@@ -114,26 +114,15 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
             }
 
             string appDir = PackageIdentityAdapter.AppDirectory;
-
-            // Prefer the new updater from the patch cache (so old installations get recursive copy support)
-            string patchUpdaterPath = Path.Combine(updateFilesDir, "updater.exe");
-            string installedUpdaterPath = Path.Combine(appDir, "updater.exe");
-            string updaterPath = File.Exists(patchUpdaterPath) ? patchUpdaterPath : installedUpdaterPath;
+            string updaterPath = UpdateRestarter.ResolveUpdaterPath(updateFilesDir, appDir);
 
             if (!File.Exists(updaterPath))
             {
                 return;
             }
 
-            int pid = Environment.ProcessId;
-            string exeName = Path.GetFileName(Process.GetCurrentProcess().MainModule?.FileName ?? "launcher.exe");
-
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = updaterPath,
-                Arguments = $"--pid {pid} --source \"{updateFilesDir}\" --target \"{appDir}\" --exe \"{exeName}\"",
-                UseShellExecute = true,
-            });
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateDebug($"Launching updater: {updaterPath}", "MainViewModel.Command"));
+            Process.Start(UpdateRestarter.CreateStartInfo(updaterPath, updateFilesDir, appDir));
 
             Application.Current.Exit();
         }
@@ -432,6 +421,13 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
 
                 File.Delete(patchZipPath);
                 SentrySdk.CaptureException(ex);
+                return false;
+            }
+
+            if (!await PatchVerifier.VerifyAsync(client, filesDir, patchUrl, token).ConfigureAwait(false))
+            {
+                Directory.Delete(filesDir, true);
+                File.Delete(patchZipPath);
                 return false;
             }
 

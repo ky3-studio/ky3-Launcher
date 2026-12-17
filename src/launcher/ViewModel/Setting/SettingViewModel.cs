@@ -281,7 +281,8 @@ internal sealed partial class SettingViewModel : Abstraction.ViewModel, INavigat
         await Task.Delay(500).ConfigureAwait(false);
 
         string appDir = PackageIdentityAdapter.AppDirectory;
-        string updaterPath = Path.Combine(appDir, "updater.exe");
+        string filesDir = Path.Combine(LauncherRuntime.DataDirectory, "UpdateCache", "files");
+        string updaterPath = UpdateRestarter.ResolveUpdaterPath(filesDir, appDir);
 
         if (!File.Exists(updaterPath))
         {
@@ -289,18 +290,11 @@ internal sealed partial class SettingViewModel : Abstraction.ViewModel, INavigat
             return;
         }
 
-        string filesDir = Path.Combine(LauncherRuntime.DataDirectory, "UpdateCache", "files");
-        int pid = Environment.ProcessId;
-        string exeName = Path.GetFileName(Process.GetCurrentProcess().MainModule?.FileName ?? "launcher.exe");
+        ProcessStartInfo startInfo = UpdateRestarter.CreateStartInfo(updaterPath, filesDir, appDir);
 
         ctx.DispatcherQueue.TryEnqueue(() =>
         {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = updaterPath,
-                Arguments = $"--pid {pid} --source \"{filesDir}\" --target \"{appDir}\" --exe \"{exeName}\"",
-                UseShellExecute = true,
-            });
+            Process.Start(startInfo);
             Application.Current.Exit();
         });
     }

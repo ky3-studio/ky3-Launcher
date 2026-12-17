@@ -221,10 +221,8 @@
 
 	<Target Name="CopyUpdater" AfterTargets="Build;Publish">
 		<PropertyGroup>
-			<_UpdaterCargoExe>$(USERPROFILE)\.cargo\bin\cargo.exe</_UpdaterCargoExe>
-			<_UpdaterExe>$(ProjectDir)..\updater-rs\target\release\updater.exe</_UpdaterExe>
+			<_UpdaterExe>$(ProjectDir)..\updater-rs\updater.exe</_UpdaterExe>
 		</PropertyGroup>
-		<Exec Command="&quot;$(_UpdaterCargoExe)&quot; build --release --manifest-path &quot;$(ProjectDir)..\updater-rs\Cargo.toml&quot;" Condition="Exists('$(_UpdaterCargoExe)')" />
 		<Copy SourceFiles="$(_UpdaterExe)" DestinationFolder="$(OutputPath)" Condition="Exists('$(_UpdaterExe)')" />
 		<Copy Condition="'$(PublishDir)' != '' And Exists('$(_UpdaterExe)')" SourceFiles="$(_UpdaterExe)" DestinationFolder="$(PublishDir)" />
 	</Target>

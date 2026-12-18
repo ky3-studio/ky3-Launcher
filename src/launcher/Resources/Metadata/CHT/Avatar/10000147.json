@@ -303,7 +303,8 @@
                 4.982145
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 11471,
         "Name": "至潔典律",
@@ -615,14 +616,15 @@
                 18
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 11472,
         "Name": "滌塵準錨",
         "Description": "揮動鎖鏈與船錨，對周圍的敵人造成<color=#FFACFFFF>雷元素範圍傷害</color>，並召喚出作為女僕必備的<color=#FFD780FF>準雷定錨</color>。\n<color=#FFD780FF>準雷定錨</color>將跟隨隊伍中自己的角色，並會依據達妮卡是否處於場上，以不同的方式協助戰鬥。若達妮卡處於：\n·<color=#FFD780FF>後臺</color>：隊伍中目前場上角色的元素類型為<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>的攻擊命中敵人時，<color=#FFD780FF>準雷定錨</color>將進行協同攻擊，造成<color=#FFACFFFF>雷元素範圍傷害</color>，該效果每1.5秒至多觸發一次。\n·<color=#FFD780FF>場上</color>：達妮卡進行普通攻擊時，將轉為揮舞<color=#FFD780FF>準雷定錨</color>，造成無法被附魔覆蓋的<color=#FFACFFFF>雷元素傷害</color>，無法進行重擊與下落攻擊。\n\n此外，<color=#FFD780FF>準雷定錨</color>存在期間，隊伍中目前場上其他角色的元素類型為<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>的攻擊命中敵人時，或達妮卡揮舞<color=#FFD780FF>準雷定錨</color>進行的普通攻擊命中敵人時，還會為達妮卡累積特殊的{LINK#N11470001}<color=#FFD780FF>滌塵的心意</color>{/LINK}。\n<color=#FFD780FF>滌塵的心意</color>累積至上限時，依據達妮卡是否處於場上，可以消耗所有的<color=#FFD780FF>滌塵的心意</color>，施放對應的特殊元素戰技。若達妮卡處於：\n·<color=#FFD780FF>後臺</color>：將達妮卡切換至場上時，將施放特殊的元素戰技{LINK#N11470002}<color=#FFD780FF>護持之志</color>{/LINK}，展開御衛護盾，並使達妮卡進入{LINK#N11470004}<color=#FFD780FF>女僕·御前護衛</color>{/LINK}形態。\n·<color=#FFD780FF>場上</color>：達妮卡可以施放特殊的元素戰技{LINK#N11470003}<color=#FFD780FF>蕩除之志</color>{/LINK}，並進入{LINK#N11470004}<color=#FFD780FF>女僕·清掃者</color>{/LINK}形態。\n\n<color=#FFD780FF>準雷定錨</color>存在期間，再次施放元素戰技時，不會重置已有的<color=#FFD780FF>準雷定錨</color>持續時間。",
         "SpecialEnergyType": 0,
         "Icon": "Skill_S_Danica_01",
-        "CdTime": 0
+        "CdTime": 18
       }
     ],
     "EnergySkill": {
@@ -895,14 +897,15 @@
               60
             ]
           }
-        ]
+        ],
+        "Display": 0
       },
       "Id": 11475,
       "Name": "淨世衛儀",
       "Description": "以女皇近臣之儀統御戰場，連續進行五段攻擊，分別造成<color=#FFACFFFF>雷元素範圍傷害</color>。\n\n<color=#FFD780FF>輝映·星超導</color>：\n·第一段與第五段攻擊還會額外造成視為星超導反應傷害的<color=#FFACFFFF>雷元素範圍傷害</color>。\n·施放元素爆發後的20秒內，若達妮卡處於{LINK#N11470004}<color=#FFD780FF>侍者形態</color>{/LINK}，還會分別獲得對應的強化效果。若達妮卡處於：\n<color=#FFD780FF>女僕·御前護衛</color>形態：隊伍中所有角色的攻擊力提升，提升值基於達妮卡的攻擊力。\n<color=#FFD780FF>女僕·清掃者</color>形態：使達妮卡的{LINK#N11470001}<color=#FFD780FF>滌塵的心意</color>{/LINK}累積至上限，並使特殊元素戰技{LINK#N11470003}<color=#FFD780FF>蕩除之志</color>{/LINK}造成更高的傷害。\n退出<color=#FFD780FF>侍者形態</color>時，移除對應的強化效果。",
       "SpecialEnergyType": 0,
       "Icon": "Skill_E_Danica_01",
-      "CdTime": 0
+      "CdTime": 18
     },
     "Inherents": [
       {
@@ -962,7 +965,8 @@
                 0.14
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 1472301,
         "Name": "星耀祝禮·纖毫不遺",
@@ -983,7 +987,8 @@
                 0.1
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 1472501,
         "Name": "霜雪無犯之姿",
@@ -1048,7 +1053,7 @@
     "BirthDay": 9,
     "VisionBefore": "雷",
     "VisionOverrideLocked": "星之楔",
-    "VisionOverrideUnlocked": "星之楔",
+    "VisionOverrideUnlocked": "神之眼",
     "ConstellationBefore": "逆戟鯨座",
     "CvChinese": "朱婧",
     "CvJapanese": "原由実",
@@ -1131,7 +1136,7 @@
       },
       {
         "Title": "關於我們·談話",
-        "Context": "#鑑於職務的特殊性，總有人想藉著尋常閒聊來探聽宮廷內的虛實與動向。當然，這類別有用心的試探，通常會在兩三句話之內被我掐斷。不過，{F#妳}{M#你}是個極有分寸的客人，聊天的氛圍也十分愉悅。因此，我不介意將聊天時間再延長一些。"
+        "Context": "#鑑於職務的特殊性，總有人想藉著尋常閒聊來探聽宮廷內的虛實與動向。當然，這類別有用心的試探，通常會在兩三句話之內被我掐斷。不過，{F#妳}{M#你}是個極有分寸的客人，聊天的氛圍也十分愉悅。因此，我不介意將聊天的時間再延長一些。"
       },
       {
         "Title": "關於我們·敬重",
@@ -1422,9 +1427,9 @@
     113088
   ],
   "NameCard": {
-    "Name": "達妮卡·棲泊",
-    "Description": "名片紋飾。\n達妮卡如今的生活與大海其實沒什麼緣分。只是…那屬於先祖的冰海會在她血脈中洶湧嗎？在須彌見過的赤沙之海會帶來焦渴嗎？楓丹的高海之風會濕潤她的額髮嗎？無窮無盡的人海會讓她停駐嗎？",
     "Icon": "UI_NameCardIcon_Danica",
-    "PicturePrefix": "UI_NameCardPic_Danica"
+    "PicturePrefix": "UI_NameCardPic_Danica",
+    "Name": "達妮卡·棲泊",
+    "Description": "名片紋飾。\n達妮卡如今的生活與大海其實沒什麼緣分。只是…那屬於先祖的冰海會在她血脈中洶湧嗎？在須彌見過的赤沙之海會帶來焦渴嗎？楓丹的高海之風會濕潤她的額髮嗎？無窮無盡的人海會讓她停駐嗎？"
   }
 }

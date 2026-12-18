@@ -287,7 +287,8 @@
                 3.79592
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 11491,
         "Name": "长冬破晓",
@@ -754,14 +755,15 @@
                 15
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 11492,
         "Name": "极星圣裁",
         "Description": "揭示「超越」的实质，造成<color=#99FFFFFF>冰元素范围伤害</color>，依据点按、长按，以不同的方式解放权能，并获得不同的{LINK#N11490001}<color=#FFD780FF>加护</color>{/LINK}。\n\n<color=#FFD780FF>点按</color>\n赐予<color=#FFD780FF>「慈爱」</color>的加护，并掷出王廷传承的<color=#FFD780FF>苍星圣冕</color>。\n<color=#FFD780FF>苍星圣冕</color>会跟随当前场上角色，每2秒对附近的敌人造成两次<color=#99FFFFFF>冰元素范围伤害</color>。\n{LINK#N11500004}<color=#FFD780FF>辉映·星烁</color>{/LINK}：<color=#FFD780FF>苍星圣冕</color>每次攻击时造成的第二次伤害，改为造成视为对应星烁反应伤害的<color=#99FFFFFF>冰元素范围伤害</color>。\n\n<color=#FFD780FF>长按</color>\n赐予<color=#FFD780FF>「荣耀」</color>的加护，并展现王廷传承的精湛枪技。\n处于该模式下时，安娜丝塔夏的普通攻击将转为以<color=#FFD780FF>圣佑之枪·德戈梅诺</color>进行至多五段的连续攻击，造成无法被附魔覆盖的<color=#99FFFFFF>冰元素范围伤害</color>，无法进行重击；此外，安娜丝塔夏的抗打断能力提升，并且可以在水面上移动。\n<color=#FFD780FF>辉映·星烁</color>：以<color=#FFD780FF>圣佑之枪</color>进行普通攻击时，每段攻击造成的最后一次伤害，改为造成视为对应星烁反应伤害的<color=#99FFFFFF>冰元素范围伤害</color>。",
         "SpecialEnergyType": 0,
         "Icon": "Skill_S_Anastasya_01",
-        "CdTime": 0
+        "CdTime": 15
       }
     ],
     "EnergySkill": {
@@ -1158,14 +1160,15 @@
               50
             ]
           }
-        ]
+        ],
+        "Display": 0
       },
       "Id": 11495,
       "Name": "致新世界",
       "Description": "依据安娜丝塔夏持有的{LINK#N11490001}<color=#FFD780FF>加护</color>{/LINK}，可以施放对应的元素爆发，并以不同的方式运用{LINK#N11490002}<color=#FFD780FF>封存</color>{/LINK}的权能。\n\n<color=#FFD780FF>致新世界</color>\n持有<color=#FFD780FF>「慈爱」</color>的加护时可以施放。造成<color=#99FFFFFF>冰元素范围伤害</color>，并暂停苍星圣冕的持续时间计时。\n期间，队伍中附近的所有角色造成的星烁反应伤害提升，且苍星圣冕在攻击时会额外造成一次视为星超导反应伤害的<color=#99FFFFFF>冰元素范围伤害</color>；安娜丝塔夏切换至队伍后台时，还会将自身<color=#FFD780FF>封存</color>，并在<color=#FFD780FF>封存</color>结束时，可以施放特殊的解封元素战技{LINK#N11490003}<color=#FFD780FF>苍星圣敕·凯旋</color>{/LINK}。\n\n<color=#FFD780FF>永夜将明</color>\n持有<color=#FFD780FF>「荣耀」</color>的加护时可以施放。解放<color=#FFD780FF>圣佑之枪</color>的力量，造成视为星超导反应伤害的<color=#99FFFFFF>冰元素范围伤害</color>，并暂停加护的持续时间计时。\n此外，安娜丝塔夏还会<color=#FFD780FF>封存</color>队伍中至多三名其他角色，并在<color=#FFD780FF>封存</color>结束时，可以施放特殊的解封元素战技{LINK#N11490004}<color=#FFD780FF>苍星圣敕·裁灭</color>{/LINK}。\n\n<color=#FFD780FF>辉映·星烁</color>：上述所有星超导反应伤害改为造成视为对应星烁反应伤害的<color=#99FFFFFF>冰元素范围伤害</color>。",
       "SpecialEnergyType": 0,
       "Icon": "Skill_E_Anastasya_01",
-      "CdTime": 0
+      "CdTime": 18
     },
     "Inherents": [
       {
@@ -1227,7 +1230,8 @@
                 0.14
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 1492301,
         "Name": "星耀祝礼·无染复临",
@@ -1247,7 +1251,8 @@
                 0.05
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 1492501,
         "Name": "雪降的恩眷",
@@ -1312,7 +1317,7 @@
     "BirthDay": 22,
     "VisionBefore": "冰",
     "VisionAfter": "冰",
-    "VisionOverrideUnlocked": "神之心",
+    "VisionOverrideUnlocked": "神之眼",
     "ConstellationBefore": "复临主尊座",
     "ConstellationAfter": "复临主尊座",
     "CvChinese": "刘校妤",
@@ -1767,9 +1772,9 @@
     113095
   ],
   "NameCard": {
-    "Name": "安娜丝塔夏·奇迹",
-    "Description": "名片纹饰。\n她的名字是「去而复返」的奇迹。但是正如祝福与诅咒一体两面，奇迹也只是「打破规则」的修辞。",
     "Icon": "UI_NameCardIcon_Anastasya",
-    "PicturePrefix": "UI_NameCardPic_Anastasya"
+    "PicturePrefix": "UI_NameCardPic_Anastasya",
+    "Name": "安娜丝塔夏·奇迹",
+    "Description": "名片纹饰。\n她的名字是「去而复返」的奇迹。但是正如祝福与诅咒一体两面，奇迹也只是「打破规则」的修辞。"
   }
 }

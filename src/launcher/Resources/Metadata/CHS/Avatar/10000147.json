@@ -303,7 +303,8 @@
                 4.982145
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 11471,
         "Name": "至洁典律",
@@ -615,14 +616,15 @@
                 18
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 11472,
         "Name": "涤尘准锚",
         "Description": "挥动锁链与船锚，对周围的敌人造成<color=#FFACFFFF>雷元素范围伤害</color>，并召唤出作为女仆必备的<color=#FFD780FF>准雷定锚</color>。\n<color=#FFD780FF>准雷定锚</color>将跟随队伍中自己的角色，并会依据达妮卡是否处于场上，以不同的方式协助战斗。若达妮卡处于：\n·<color=#FFD780FF>后台</color>：队伍中当前场上角色的元素类型为<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>的攻击命中敌人时，<color=#FFD780FF>准雷定锚</color>将进行协同攻击，造成<color=#FFACFFFF>雷元素范围伤害</color>，该效果每1.5秒至多触发一次；\n·<color=#FFD780FF>场上</color>：达妮卡进行普通攻击时，将转为挥舞<color=#FFD780FF>准雷定锚</color>，造成无法被附魔覆盖的<color=#FFACFFFF>雷元素伤害</color>，无法进行重击与下落攻击。\n\n此外，<color=#FFD780FF>准雷定锚</color>存在期间，队伍中当前场上其他角色的元素类型为<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>的攻击命中敌人时，或达妮卡挥舞<color=#FFD780FF>准雷定锚</color>进行的普通攻击命中敌人时，还会为达妮卡积攒特殊的{LINK#N11470001}<color=#FFD780FF>涤尘的心意</color>{/LINK}。\n<color=#FFD780FF>涤尘的心意</color>积攒至上限时，依据达妮卡是否处于场上，可以消耗所有的<color=#FFD780FF>涤尘的心意</color>，施放对应的特殊元素战技。若达妮卡处于：\n·<color=#FFD780FF>后台</color>：将达妮卡切换至场上时，将施放特殊的元素战技{LINK#N11470002}<color=#FFD780FF>护持之志</color>{/LINK}，展开御卫护盾，并使达妮卡进入{LINK#N11470004}<color=#FFD780FF>女仆·御前护卫</color>{/LINK}形态；\n·<color=#FFD780FF>场上</color>：达妮卡可以施放特殊的元素战技{LINK#N11470003}<color=#FFD780FF>荡除之志</color>{/LINK}，并进入{LINK#N11470004}<color=#FFD780FF>女仆·清扫者</color>{/LINK}形态。\n\n<color=#FFD780FF>准雷定锚</color>存在期间，再次施放元素战技时，不会刷新已有的<color=#FFD780FF>准雷定锚</color>的持续时间。",
         "SpecialEnergyType": 0,
         "Icon": "Skill_S_Danica_01",
-        "CdTime": 0
+        "CdTime": 18
       }
     ],
     "EnergySkill": {
@@ -895,14 +897,15 @@
               60
             ]
           }
-        ]
+        ],
+        "Display": 0
       },
       "Id": 11475,
       "Name": "净世卫仪",
       "Description": "以女皇近臣之仪统御战场，连续进行五段攻击，分别造成<color=#FFACFFFF>雷元素范围伤害</color>。\n\n<color=#FFD780FF>辉映·星超导</color>：\n·第一段与第五段攻击还会额外造成视为星超导反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>；\n·施放元素爆发后的20秒内，若达妮卡处于{LINK#N11470004}<color=#FFD780FF>侍者形态</color>{/LINK}，还会分别获得对应的强化效果。若达妮卡处于：\n<color=#FFD780FF>女仆·御前护卫</color>形态：队伍中所有角色的攻击力提升，提升值基于达妮卡的攻击力；\n<color=#FFD780FF>女仆·清扫者</color>形态：使达妮卡的{LINK#N11470001}<color=#FFD780FF>涤尘的心意</color>{/LINK}积攒至上限，并使特殊元素战技{LINK#N11470003}<color=#FFD780FF>荡除之志</color>{/LINK}造成更高的伤害。\n退出<color=#FFD780FF>侍者形态</color>时，移除对应的强化效果。",
       "SpecialEnergyType": 0,
       "Icon": "Skill_E_Danica_01",
-      "CdTime": 0
+      "CdTime": 18
     },
     "Inherents": [
       {
@@ -962,7 +965,8 @@
                 0.14
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 1472301,
         "Name": "星耀祝礼·纤毫不遗",
@@ -983,7 +987,8 @@
                 0.1
               ]
             }
-          ]
+          ],
+          "Display": 0
         },
         "Id": 1472501,
         "Name": "霜雪无犯之姿",
@@ -1048,7 +1053,7 @@
     "BirthDay": 9,
     "VisionBefore": "雷",
     "VisionOverrideLocked": "星之楔",
-    "VisionOverrideUnlocked": "星之楔",
+    "VisionOverrideUnlocked": "神之眼",
     "ConstellationBefore": "逆戟鲸座",
     "CvChinese": "朱婧",
     "CvJapanese": "原由实",
@@ -1422,9 +1427,9 @@
     113088
   ],
   "NameCard": {
-    "Name": "达妮卡·栖泊",
-    "Description": "名片纹饰。\n达妮卡如今的生活与大海其实没什么缘分。只是…那属于先祖的冰海会在她血脉中汹涌吗？在须弥见过的赤沙之海会带来焦渴吗？枫丹的高海之风会湿润她的额发吗？无穷无尽的人海会让她停驻吗？",
     "Icon": "UI_NameCardIcon_Danica",
-    "PicturePrefix": "UI_NameCardPic_Danica"
+    "PicturePrefix": "UI_NameCardPic_Danica",
+    "Name": "达妮卡·栖泊",
+    "Description": "名片纹饰。\n达妮卡如今的生活与大海其实没什么缘分。只是…那属于先祖的冰海会在她血脉中汹涌吗？在须弥见过的赤沙之海会带来焦渴吗？枫丹的高海之风会湿润她的额发吗？无穷无尽的人海会让她停驻吗？"
   }
 }

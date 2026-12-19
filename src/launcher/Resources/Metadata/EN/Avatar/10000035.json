@@ -36,12 +36,12 @@
         "GroupId": 3531,
         "Proud": {
           "Descriptions": [
-            "1-Hit DMG|{param1:P}",
-            "2-Hit DMG|{param2:P}",
+            "1-Hit DMG|{param1:F1P}",
+            "2-Hit DMG|{param2:F1P}",
             "3-Hit DMG|{param3:F1P}+{param3:F1P}",
             "4-Hit DMG|{param4:F1P}+{param4:F1P}",
-            "5-Hit DMG|{param5:P}",
-            "Charged Attack DMG|{param6:P}+{param6:P}",
+            "5-Hit DMG|{param5:F1P}",
+            "Charged Attack DMG|{param6:F1P}+{param6:F1P}",
             "Charged Attack Stamina Cost|{param7:F1}",
             "Plunge DMG|{param8:F1P}",
             "Low/High Plunge DMG|{param9:P}/{param10:P}"
@@ -626,7 +626,7 @@
       "Proud": {
         "Descriptions": [
           "Skill DMG|{param3:P}",
-          "Healing|{param1:P} ATK+{param2:I}",
+          "Healing|{param1:F1P} ATK+{param2:I}",
           "Duration|{param4:F1}s",
           "CD|{param5:F1}s",
           "Energy Cost|{param6:I}",

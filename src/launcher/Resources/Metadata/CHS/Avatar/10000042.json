@@ -36,12 +36,12 @@
         "GroupId": 4231,
         "Proud": {
           "Descriptions": [
-            "一段伤害|{param1:P}",
-            "二段伤害|{param2:P}",
-            "三段伤害|{param3:P}",
+            "一段伤害|{param1:F1P}",
+            "二段伤害|{param2:F1P}",
+            "三段伤害|{param3:F1P}",
             "四段伤害|{param4:F1P}+{param5:F1P}",
-            "五段伤害|{param6:P}",
-            "重击伤害|{param7:P}+{param8:P}",
+            "五段伤害|{param6:F1P}",
+            "重击伤害|{param7:F1P}+{param8:F1P}",
             "重击体力消耗|{param9:F1}点",
             "下坠期间伤害|{param10:F1P}",
             "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
@@ -331,9 +331,9 @@
         "GroupId": 4232,
         "Proud": {
           "Descriptions": [
-            "雷楔伤害|{param1:P}",
+            "雷楔伤害|{param1:F1P}",
             "斩击伤害|{param2:P}",
-            "雷暴连斩伤害|{param3:P}*2",
+            "雷暴连斩伤害|{param3:F1P}*2",
             "冷却时间|{param4:F1}秒"
           ],
           "Parameters": [
@@ -502,7 +502,7 @@
       "GroupId": 4239,
       "Proud": {
         "Descriptions": [
-          "技能伤害|{param1:P}",
+          "技能伤害|{param1:F1P}",
           "连斩伤害|{param2:F1P}*8",
           "最后一击伤害|{param3:P}",
           "冷却时间|{param4:F1}秒",

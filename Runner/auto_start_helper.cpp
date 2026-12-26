@@ -284,7 +284,8 @@ static bool internal_delete_auto_start_task_for_this_user()
         hr = pTaskFolder->GetTask(_bstr_t(wstrTaskName.c_str()), &pExistingRegisteredTask);
         if (SUCCEEDED(hr))
         {
-            pExistingRegisteredTask->Release();
+            if (pExistingRegisteredTask)
+                pExistingRegisteredTask->Release();
             hr = pTaskFolder->DeleteTask(_bstr_t(wstrTaskName.c_str()), 0);
         }
     }
@@ -529,114 +530,114 @@ LExit:
 
 extern "C" __declspec(dllexport) BOOL WINAPI create_auto_start_task_for_this_user(BOOL runElevated)
 {
-    try
+    // Ensure COM initialized on this thread
+    HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    bool result = false;
+    if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        // Ensure COM initialized on this thread
-        HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
-        bool result = false;
-        if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
+        try
         {
             result = internal_create_auto_start_task_for_this_user(runElevated != FALSE);
-            if (SUCCEEDED(hr))
-            {
-                CoUninitialize();
-            }
         }
-        return result ? TRUE : FALSE;
+        catch (...)
+        {
+            result = false;
+        }
+        if (SUCCEEDED(hr))
+        {
+            CoUninitialize();
+        }
     }
-    catch (...)
-    {
-        return FALSE;
-    }
+    return result ? TRUE : FALSE;
 }
 
 extern "C" __declspec(dllexport) BOOL WINAPI delete_auto_start_task_for_this_user()
 {
-    try
+    HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    bool result = false;
+    if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
-        bool result = false;
-        if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
+        try
         {
             result = internal_delete_auto_start_task_for_this_user();
-            if (SUCCEEDED(hr))
-            {
-                CoUninitialize();
-            }
         }
-        return result ? TRUE : FALSE;
+        catch (...)
+        {
+            result = false;
+        }
+        if (SUCCEEDED(hr))
+        {
+            CoUninitialize();
+        }
     }
-    catch (...)
-    {
-        return FALSE;
-    }
+    return result ? TRUE : FALSE;
 }
 
 extern "C" __declspec(dllexport) BOOL WINAPI is_auto_start_task_active_for_this_user()
 {
-    try
+    HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    bool result = false;
+    if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
-        bool result = false;
-        if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
+        try
         {
             result = internal_is_auto_start_task_active_for_this_user();
-            if (SUCCEEDED(hr))
-            {
-                CoUninitialize();
-            }
         }
-        return result ? TRUE : FALSE;
+        catch (...)
+        {
+            result = false;
+        }
+        if (SUCCEEDED(hr))
+        {
+            CoUninitialize();
+        }
     }
-    catch (...)
-    {
-        return FALSE;
-    }
+    return result ? TRUE : FALSE;
 }
 
 extern "C" __declspec(dllexport) BOOL WINAPI is_auto_start_task_run_elevated_for_this_user()
 {
-    try
+    HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    bool result = false;
+    bool isRunElevated = false;
+    if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
-        bool result = false;
-        bool isRunElevated = false;
-        if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
+        try
         {
             result = internal_is_auto_start_task_run_elevated_for_this_user(&isRunElevated);
-            if (SUCCEEDED(hr))
-            {
-                CoUninitialize();
-            }
         }
+        catch (...)
+        {
+            result = false;
+        }
+        if (SUCCEEDED(hr))
+        {
+            CoUninitialize();
+        }
+    }
 
-        return (result && isRunElevated) ? TRUE : FALSE;
-    }
-    catch (...)
-    {
-        return FALSE;
-    }
+    return (result && isRunElevated) ? TRUE : FALSE;
 }
 
 extern "C" __declspec(dllexport) BOOL WINAPI get_auto_start_task_executable_path_for_this_user(WCHAR* buffer, DWORD cchBuffer)
 {
-    try
+    HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    bool ok = false;
+    if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
-        bool ok = false;
-        if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
+        try
         {
             ok = internal_get_auto_start_task_executable_path_for_this_user(buffer, cchBuffer);
-            if (SUCCEEDED(hr))
-            {
-                CoUninitialize();
-            }
         }
+        catch (...)
+        {
+            ok = false;
+        }
+        if (SUCCEEDED(hr))
+        {
+            CoUninitialize();
+        }
+    }
 
-        return ok ? TRUE : FALSE;
-    }
-    catch (...)
-    {
-        return FALSE;
-    }
+    return ok ? TRUE : FALSE;
 }

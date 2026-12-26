@@ -312,7 +312,11 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
             {
                 SslOptions = new System.Net.Security.SslClientAuthenticationOptions
                 {
-                    RemoteCertificateValidationCallback = (_, _, _, _) => true,
+                    RemoteCertificateValidationCallback = static (sender, cert, _, sslPolicyErrors) =>
+                        sslPolicyErrors == System.Net.Security.SslPolicyErrors.None
+                        || (cert is not null
+                            && sender is System.Net.Security.SslStream sslStream
+                            && BackendApiRoutes.IsSelfSignedBackendHost(sslStream.TargetHostName)),
                 },
                 Proxy = HttpProxyUsingSystemProxy.Instance,
                 UseProxy = true,

@@ -89,11 +89,8 @@ static bool internal_create_auto_start_task_for_this_user(bool runElevated)
         hr = pService->GetFolder(_bstr_t(L"\\"), &pRootFolder);
         ExitOnFailure(hr, "Cannot get Root Folder pointer\n");
         hr = pRootFolder->CreateFolder(_bstr_t(L"\\Hutao"), _variant_t(L""), &pTaskFolder);
-        if (FAILED(hr))
-        {
-            pRootFolder->Release();
-            ExitOnFailure(hr, "Cannot create Hutao task folder\n");
-        }
+        pRootFolder->Release();
+        ExitOnFailure(hr, "Cannot create Hutao task folder\n");
     }
 
     // If task exists, enable it
@@ -168,6 +165,7 @@ static bool internal_create_auto_start_task_for_this_user(bool runElevated)
         IAction* pAction = NULL;
         IExecAction* pExecAction = NULL;
         hr = pTask->get_Actions(&pActionCollection);
+        ExitOnFailure(hr, "Cannot get action collection\n");
         hr = pActionCollection->Create(TASK_ACTION_EXEC, &pAction);
         pActionCollection->Release();
         ExitOnFailure(hr, "Cannot create the action\n");
@@ -210,7 +208,6 @@ static bool internal_create_auto_start_task_for_this_user(bool runElevated)
     }
     // Register task
     {
-        _variant_t SDDL_FULL_ACCESS_FOR_EVERYONE = L"D:(A;;FA;;;WD)";
         hr = pTaskFolder->RegisterTaskDefinition(
             _bstr_t(wstrTaskName.c_str()),
             pTask,
@@ -218,7 +215,7 @@ static bool internal_create_auto_start_task_for_this_user(bool runElevated)
             _variant_t(username_domain),
             _variant_t(),
             TASK_LOGON_INTERACTIVE_TOKEN,
-            SDDL_FULL_ACCESS_FOR_EVERYONE,
+            _variant_t(),
             &pRegisteredTask);
         ExitOnFailure(hr, "Error saving the Task\n");
     }
@@ -287,6 +284,8 @@ static bool internal_delete_auto_start_task_for_this_user()
         hr = pTaskFolder->GetTask(_bstr_t(wstrTaskName.c_str()), &pExistingRegisteredTask);
         if (SUCCEEDED(hr))
         {
+            if (pExistingRegisteredTask)
+                pExistingRegisteredTask->Release();
             hr = pTaskFolder->DeleteTask(_bstr_t(wstrTaskName.c_str()), 0);
         }
     }
@@ -457,6 +456,12 @@ static bool internal_get_auto_start_task_executable_path_for_this_user(WCHAR* bu
 
     ITaskService* pService = NULL;
     ITaskFolder* pTaskFolder = NULL;
+    IRegisteredTask* pExistingRegisteredTask = NULL;
+    ITaskDefinition* pDef = NULL;
+    IActionCollection* pActions = NULL;
+    IAction* pAction = NULL;
+    IExecAction* pExecAction = NULL;
+    BSTR bstrPath = NULL;
 
     if (!GetEnvironmentVariableW(L"USERNAME", username, USERNAME_LEN))
     {
@@ -479,47 +484,42 @@ static bool internal_get_auto_start_task_executable_path_for_this_user(WCHAR* bu
     hr = pService->GetFolder(_bstr_t(L"\\Hutao"), &pTaskFolder);
     ExitOnFailure(hr, "ITaskFolder doesn't exist\n");
 
+    hr = pTaskFolder->GetTask(_bstr_t(wstrTaskName.c_str()), &pExistingRegisteredTask);
+    ExitOnFailure(hr, "GetTask failed\n");
+
+    hr = pExistingRegisteredTask->get_Definition(&pDef);
+    ExitOnFailure(hr, "get_Definition failed\n");
+
+    hr = pDef->get_Actions(&pActions);
+    ExitOnFailure(hr, "get_Actions failed\n");
+
+    hr = pActions->get_Item(1, &pAction); // 1-based
+    ExitOnFailure(hr, "get_Item(1) failed\n");
+
+    hr = pAction->QueryInterface(IID_IExecAction, (void**)&pExecAction);
+    ExitOnFailure(hr, "QueryInterface(IExecAction) failed\n");
+
+    hr = pExecAction->get_Path(&bstrPath);
+    ExitOnFailure(hr, "get_Path failed\n");
+
+    if (bstrPath)
     {
-        IRegisteredTask* pExistingRegisteredTask = NULL;
-        hr = pTaskFolder->GetTask(_bstr_t(wstrTaskName.c_str()), &pExistingRegisteredTask);
-        ExitOnFailure(hr, "GetTask failed\n");
-
-        ITaskDefinition* pDef = NULL;
-        hr = pExistingRegisteredTask->get_Definition(&pDef);
-        ExitOnFailure(hr, "get_Definition failed\n");
-
-        IActionCollection* pActions = NULL;
-        hr = pDef->get_Actions(&pActions);
-        ExitOnFailure(hr, "get_Actions failed\n");
-
-        IAction* pAction = NULL;
-        hr = pActions->get_Item(1, &pAction); // 1-based
-        ExitOnFailure(hr, "get_Item(1) failed\n");
-
-        IExecAction* pExecAction = NULL;
-        hr = pAction->QueryInterface(IID_IExecAction, (void**)&pExecAction);
-        ExitOnFailure(hr, "QueryInterface(IExecAction) failed\n");
-
-        BSTR bstrPath = NULL;
-        hr = pExecAction->get_Path(&bstrPath);
-        ExitOnFailure(hr, "get_Path failed\n");
-
-        if (bstrPath)
-        {
-            wcsncpy_s(buffer, cchBuffer, bstrPath, _TRUNCATE);
-            SysFreeString(bstrPath);
-        }
-
-        pExecAction->Release();
-        pAction->Release();
-        pActions->Release();
-        pDef->Release();
-        pExistingRegisteredTask->Release();
-
-        ExitFunction();
+        wcsncpy_s(buffer, cchBuffer, bstrPath, _TRUNCATE);
     }
 
 LExit:
+    if (bstrPath)
+        SysFreeString(bstrPath);
+    if (pExecAction)
+        pExecAction->Release();
+    if (pAction)
+        pAction->Release();
+    if (pActions)
+        pActions->Release();
+    if (pDef)
+        pDef->Release();
+    if (pExistingRegisteredTask)
+        pExistingRegisteredTask->Release();
     if (pService)
         pService->Release();
     if (pTaskFolder)
@@ -535,7 +535,14 @@ extern "C" __declspec(dllexport) BOOL WINAPI create_auto_start_task_for_this_use
     bool result = false;
     if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        result = internal_create_auto_start_task_for_this_user(runElevated != FALSE);
+        try
+        {
+            result = internal_create_auto_start_task_for_this_user(runElevated != FALSE);
+        }
+        catch (...)
+        {
+            result = false;
+        }
         if (SUCCEEDED(hr))
         {
             CoUninitialize();
@@ -550,7 +557,14 @@ extern "C" __declspec(dllexport) BOOL WINAPI delete_auto_start_task_for_this_use
     bool result = false;
     if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        result = internal_delete_auto_start_task_for_this_user();
+        try
+        {
+            result = internal_delete_auto_start_task_for_this_user();
+        }
+        catch (...)
+        {
+            result = false;
+        }
         if (SUCCEEDED(hr))
         {
             CoUninitialize();
@@ -565,7 +579,14 @@ extern "C" __declspec(dllexport) BOOL WINAPI is_auto_start_task_active_for_this_
     bool result = false;
     if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        result = internal_is_auto_start_task_active_for_this_user();
+        try
+        {
+            result = internal_is_auto_start_task_active_for_this_user();
+        }
+        catch (...)
+        {
+            result = false;
+        }
         if (SUCCEEDED(hr))
         {
             CoUninitialize();
@@ -581,7 +602,14 @@ extern "C" __declspec(dllexport) BOOL WINAPI is_auto_start_task_run_elevated_for
     bool isRunElevated = false;
     if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        result = internal_is_auto_start_task_run_elevated_for_this_user(&isRunElevated);
+        try
+        {
+            result = internal_is_auto_start_task_run_elevated_for_this_user(&isRunElevated);
+        }
+        catch (...)
+        {
+            result = false;
+        }
         if (SUCCEEDED(hr))
         {
             CoUninitialize();
@@ -597,7 +625,14 @@ extern "C" __declspec(dllexport) BOOL WINAPI get_auto_start_task_executable_path
     bool ok = false;
     if (SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE)
     {
-        ok = internal_get_auto_start_task_executable_path_for_this_user(buffer, cchBuffer);
+        try
+        {
+            ok = internal_get_auto_start_task_executable_path_for_this_user(buffer, cchBuffer);
+        }
+        catch (...)
+        {
+            ok = false;
+        }
         if (SUCCEEDED(hr))
         {
             CoUninitialize();

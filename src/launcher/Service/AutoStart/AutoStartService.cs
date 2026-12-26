@@ -196,7 +196,7 @@ internal sealed partial class AutoStartService
         }
     }
 
-    public static void SetStartup(bool enable, bool runElevated)
+    public static bool SetStartup(bool enable, bool runElevated)
     {
         try
         {
@@ -204,15 +204,18 @@ internal sealed partial class AutoStartService
             {
                 if (!RegisterAutoStartTask(runElevated))
                 {
-                    return;
+                    LocalSetting.Set(SettingKeys.StartupEnabled, false);
+                    return false;
                 }
             }
             else
             {
                 UnregisterAutoStartTask();
             }
+
             LocalSetting.Set(SettingKeys.StartupEnabled, enable);
             LocalSetting.Set(SettingKeys.RunElevated, runElevated);
+            return true;
         }
         catch (Exception ex)
         {

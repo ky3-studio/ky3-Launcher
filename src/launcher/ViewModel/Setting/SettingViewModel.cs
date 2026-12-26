@@ -283,11 +283,19 @@ internal sealed partial class SettingViewModel : Abstraction.ViewModel, INavigat
             }
             catch (System.ComponentModel.Win32Exception w32) when (w32.NativeErrorCode == 1223)
             {
-                // User cancelled UAC prompt
+                // User cancelled UAC prompt; restore available update state instead of staying on "Restarting...".
+                UpdateInfo = SH.FormatViewModelSettingUpdateAvailable(packageInfo.Version.ToString());
+            }
+            catch (System.ComponentModel.Win32Exception ex)
+            {
+                SentrySdk.AddBreadcrumb($"Updater start blocked: {ex.Message}", category: "Update", level: BreadcrumbLevel.Warning);
+                UpdateInfo = SH.ViewModelMainUpdateRestartFailed;
+                messenger.Send(InfoBarMessage.Warning(SH.ViewModelMainUpdateRestartFailed));
             }
             catch (Exception ex)
             {
                 SentrySdk.CaptureException(ex);
+                UpdateInfo = SH.ViewModelMainUpdateRestartFailed;
                 messenger.Send(InfoBarMessage.Warning(SH.ViewModelMainUpdateRestartFailed));
             }
         });
@@ -313,7 +321,13 @@ internal sealed partial class SettingViewModel : Abstraction.ViewModel, INavigat
     {
         try
         {
-            taskContext.InvokeOnMainThread(() => OnPropertyChanged(nameof(RunElevated)));
+            taskContext.InvokeOnMainThread(() =>
+            {
+                if (!IsViewUnloaded.Value)
+                {
+                    OnPropertyChanged(nameof(RunElevated));
+                }
+            });
         }
         catch (Exception ex)
         {
@@ -325,7 +339,13 @@ internal sealed partial class SettingViewModel : Abstraction.ViewModel, INavigat
     {
         try
         {
-            taskContext.InvokeOnMainThread(() => OnPropertyChanged(nameof(IsStartupEnabled)));
+            taskContext.InvokeOnMainThread(() =>
+            {
+                if (!IsViewUnloaded.Value)
+                {
+                    OnPropertyChanged(nameof(IsStartupEnabled));
+                }
+            });
         }
         catch (Exception ex)
         {

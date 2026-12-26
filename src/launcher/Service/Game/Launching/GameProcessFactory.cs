@@ -242,7 +242,15 @@ internal sealed partial class GameProcessFactory
         if (!uint.TryParse(pidStr, out uint pid))
             throw new InvalidOperationException(SH.ServiceGameLaunchingInvalidProcessId);
 
+        // Request PROCESS_TERMINATE when permitted (e.g., elevated launcher) so InjectedProcess.Kill() succeeds;
+        // fall back to SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION when launching an elevated game process
+        // from a non-elevated launcher (Medium -> High integrity denies PROCESS_TERMINATE).
         nint handle = NativeMethods.OpenProcess(0x00101001, false, pid);
+        if (handle == nint.Zero)
+        {
+            handle = NativeMethods.OpenProcess(0x00101000, false, pid);
+        }
+
         if (handle == nint.Zero)
             throw new InvalidOperationException(SH.ServiceGameLaunchingCannotConnectToProcess);
 

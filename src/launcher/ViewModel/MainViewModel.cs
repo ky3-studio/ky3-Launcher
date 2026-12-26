@@ -82,8 +82,8 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
 #pragma warning disable CA2012
         RedeemCodeService.RefreshAsync().SafeForget();
 #pragma warning restore CA2012
-        CheckAndPrepareUpdateAsync().SafeForget();
         CancellationTokenSource nextCts = CancellationTokenSource.CreateLinkedTokenSource(token);
+        CancellationToken updateCheckToken = nextCts.Token;
         CancellationTokenSource? previousCts = Interlocked.Exchange(ref updateCheckCts, nextCts);
         if (previousCts is not null)
         {
@@ -91,7 +91,8 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
             previousCts.Dispose();
         }
 
-        StartPeriodicUpdateCheckAsync(nextCts.Token).SafeForget();
+        CheckAndPrepareUpdateAsync(skipDelay: false, token: updateCheckToken).SafeForget();
+        StartPeriodicUpdateCheckAsync(updateCheckToken).SafeForget();
 
         return true;
     }
@@ -178,7 +179,7 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
                     break;
                 }
 
-                await CheckAndPrepareUpdateAsync(skipDelay: true).ConfigureAwait(false);
+                await CheckAndPrepareUpdateAsync(skipDelay: true, token: token).ConfigureAwait(false);
             }
         }
         catch (OperationCanceledException)
@@ -186,16 +187,16 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
         }
     }
 
-    private async Task CheckAndPrepareUpdateAsync(bool skipDelay = false)
+    private async Task CheckAndPrepareUpdateAsync(bool skipDelay = false, CancellationToken token = default)
     {
         try
         {
             if (!skipDelay)
             {
-                await Task.Delay(3000).ConfigureAwait(false);
+                await Task.Delay(3000, token).ConfigureAwait(false);
             }
 
-            CheckUpdateResult result = await updateService.CheckUpdateAsync().ConfigureAwait(false);
+            CheckUpdateResult result = await updateService.CheckUpdateAsync(token).ConfigureAwait(false);
 
             if (result.Kind is not CheckUpdateResultKind.UpdateAvailable)
             {
@@ -270,7 +271,7 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
                 bool patchSuccess;
                 using (await contentDialogFactory.BlockAsync(progressDialog).ConfigureAwait(false))
                 {
-                    patchSuccess = await DownloadAndExtractPatchAsync(result.PackageInformation, progress).ConfigureAwait(false);
+                    patchSuccess = await DownloadAndExtractPatchAsync(result.PackageInformation, progress, token).ConfigureAwait(false);
                 }
 
                 if (patchSuccess)
@@ -286,7 +287,7 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
             }
             else
             {
-                bool patchSuccess = await DownloadAndExtractPatchAsync(result.PackageInformation).ConfigureAwait(false);
+                bool patchSuccess = await DownloadAndExtractPatchAsync(result.PackageInformation, token: token).ConfigureAwait(false);
                 if (patchSuccess)
                 {
                     await taskContext.SwitchToMainThreadAsync();
@@ -294,6 +295,9 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
                     UpdateReadyNotifyToken++;
                 }
             }
+        }
+        catch (OperationCanceledException)
+        {
         }
         catch (Exception ex)
         {

@@ -135,7 +135,12 @@ internal sealed partial class AppOptions : DbStoreOptions
     {
         try
         {
-            AutoStartService.SetStartup(value, options.RunElevated.Value);
+            bool succeeded = AutoStartService.SetStartup(value, options.RunElevated.Value);
+            if (value && !succeeded)
+            {
+                // Revert persisted DB option & UI toggle if Task Scheduler registration failed.
+                options.IsStartupEnabled.Value = false;
+            }
         }
         catch (Exception ex)
         {

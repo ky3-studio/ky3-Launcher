@@ -196,9 +196,14 @@ internal sealed partial class LauncherHomePage
             BgPauseIcon.Text = "\u25b6";
             AnimateVideoOut(() =>
             {
+                if (!_isPageActive || s_isVideoMode)
+                {
+                    return;
+                }
+
                 StopVideo();
                 LoadBgIndicators();
-                BgIndicators.Visibility = Visibility.Visible;
+                BgIndicators.Visibility = s_backgroundList.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
                 StartBgAutoSwitch();
             });
         }
@@ -456,6 +461,11 @@ internal sealed partial class LauncherHomePage
 
         DispatcherQueue.TryEnqueue(() =>
         {
+            if (!_isPageActive)
+            {
+                return;
+            }
+
             _bannerTimer?.Stop();
 
             _bannerList.Clear();
@@ -622,13 +632,20 @@ internal sealed partial class LauncherHomePage
 
     private async void Banner_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        if (_currentBannerIndex >= 0 && _currentBannerIndex < _bannerList.Count)
+        try
         {
-            string link = _bannerList[_currentBannerIndex].Link;
-            if (TryCreateHttpUri(link, out Uri? uri))
+            if (_currentBannerIndex >= 0 && _currentBannerIndex < _bannerList.Count)
             {
-                await Windows.System.Launcher.LaunchUriAsync(uri);
+                string link = _bannerList[_currentBannerIndex].Link;
+                if (TryCreateHttpUri(link, out Uri? uri))
+                {
+                    await Windows.System.Launcher.LaunchUriAsync(uri);
+                }
             }
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
         }
     }
 
@@ -654,6 +671,18 @@ internal sealed partial class LauncherHomePage
     }
 
     private async void ShowTab(string tab)
+    {
+        try
+        {
+            await ShowTabAsync(tab);
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+        }
+    }
+
+    private async Task ShowTabAsync(string tab)
     {
         if (tab == _currentTab && PostList.Children.Count > 0)
         {
@@ -726,9 +755,16 @@ internal sealed partial class LauncherHomePage
             string link = post.Link;
             row.PointerPressed += async (_, _) =>
             {
-                if (TryCreateHttpUri(link, out Uri? uri))
+                try
                 {
-                    await Windows.System.Launcher.LaunchUriAsync(uri);
+                    if (TryCreateHttpUri(link, out Uri? uri))
+                    {
+                        await Windows.System.Launcher.LaunchUriAsync(uri);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    SentrySdk.CaptureException(ex);
                 }
             };
             row.PointerEntered += (s, _) =>

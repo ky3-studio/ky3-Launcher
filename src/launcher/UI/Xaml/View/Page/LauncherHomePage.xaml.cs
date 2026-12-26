@@ -386,8 +386,12 @@ internal sealed partial class LauncherHomePage : ScopedPage
         s_cachedFirstBitmap = null;
         s_backgroundList.Clear();
         s_currentBgIndex = 0;
-        _bgTimer?.Stop();
-        _bgTimer = null;
+        if (_bgTimer != null)
+        {
+            _bgTimer.Stop();
+            _bgTimer.Tick -= OnBgTimerTick;
+            _bgTimer = null;
+        }
         StopVideo();
         s_isVideoMode = false;
 

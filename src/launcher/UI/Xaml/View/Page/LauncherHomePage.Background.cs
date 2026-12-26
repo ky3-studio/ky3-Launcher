@@ -62,16 +62,30 @@ internal sealed partial class LauncherHomePage
 
             DispatcherQueue.TryEnqueue(async () =>
             {
-                if (s_backgroundList.Count > 0)
+                try
                 {
+                    if (!_isPageActive || s_backgroundList.Count == 0)
+                    {
+                        return;
+                    }
+
                     if (!shownFromCache || backgroundChanged)
                     {
                         await ShowBackgroundAsync(0);
                     }
 
+                    if (!_isPageActive)
+                    {
+                        return;
+                    }
+
                     LoadBgIndicators();
                     StartBgAutoSwitch();
                     PreloadAndCacheBackgroundImages();
+                }
+                catch (Exception ex)
+                {
+                    SentrySdk.CaptureException(ex);
                 }
             });
         }

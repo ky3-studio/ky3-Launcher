@@ -54,6 +54,11 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
 
     public void Receive(CalendarServerTimeZoneChangedMessage message)
     {
+        if (IsViewUnloaded.Value)
+        {
+            return;
+        }
+
         RestartCalendarInitialization(CancellationToken);
     }
 
@@ -69,6 +74,7 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
     private void RestartCalendarInitialization(CancellationToken parentToken)
     {
         CancellationTokenSource next = CancellationTokenSource.CreateLinkedTokenSource(parentToken);
+        CancellationToken token = next.Token;
         CancellationTokenSource? previous = Interlocked.Exchange(ref calendarCts, next);
         if (previous is not null)
         {
@@ -76,7 +82,18 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
             previous.Dispose();
         }
 
-        InitializeCalendarAsync(next.Token).SafeForget();
+        if (IsViewUnloaded.Value)
+        {
+            if (ReferenceEquals(Interlocked.CompareExchange(ref calendarCts, null, next), next))
+            {
+                next.Cancel();
+                next.Dispose();
+            }
+
+            return;
+        }
+
+        InitializeCalendarAsync(token).SafeForget();
     }
 
     [SuppressMessage("", "SH003")]
@@ -272,7 +289,7 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
 
         await taskContext.SwitchToMainThreadAsync();
 
-        if (IsViewUnloaded.Value)
+        if (token.IsCancellationRequested || IsViewUnloaded.Value)
         {
             return;
         }

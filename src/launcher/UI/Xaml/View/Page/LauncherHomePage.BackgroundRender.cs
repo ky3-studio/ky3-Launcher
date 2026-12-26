@@ -18,7 +18,6 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using System.IO;
-using System.Net.Http;
 using System.Numerics;
 using Windows.Storage.Streams;
 using Windows.UI;
@@ -158,11 +157,12 @@ internal sealed partial class LauncherHomePage
             string diskPath = GetBgImageCachePath(themeUrl);
             if (!File.Exists(diskPath))
             {
-                using HttpClient client = _httpClientFactory!.CreateClient();
-                client.Timeout = TimeSpan.FromSeconds(LauncherApiConstants.ImageDownloadTimeoutSeconds);
-                byte[] data = await client.GetByteArrayAsync(themeUrl);
-                Directory.CreateDirectory(BgCacheDir);
-                await File.WriteAllBytesAsync(diskPath, data);
+                await EnsureFileCachedAsync(themeUrl, diskPath);
+            }
+
+            if (!File.Exists(diskPath))
+            {
+                return;
             }
 
             BitmapImage themeBmp = new(new Uri(diskPath));

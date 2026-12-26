@@ -275,7 +275,7 @@ internal static class LauncherRuntime
         }
         catch (Exception ex)
         {
-            LauncherException.InvalidOperation($"Failed to create data folder: {defaultPath}", ex);
+            throw LauncherException.InvalidOperation($"Failed to create data folder: {defaultPath}", ex);
         }
 
         MigrateRootFilesToSubfolders(defaultPath);

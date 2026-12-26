@@ -10,6 +10,7 @@
 using JetBrains.Annotations;
 using Launcher.Core.IO.Http;
 using Launcher.Core.IO.Http.Proxy;
+using Launcher.Service;
 using Launcher.Service.Game.Package.Advanced;
 using Launcher.Web.Hoyolab;
 using Launcher.Win32;
@@ -112,14 +113,14 @@ internal static partial class ServiceCollectionExtension
     }
 
     [UsedImplicitly]
-    private static void XRpc3Configuration(HttpClient client)
+    private static void XRpc3Configuration(IServiceProvider serviceProvider, HttpClient client)
     {
         client.Timeout = Timeout.InfiniteTimeSpan;
         client.DefaultRequestHeaders.UserAgent.ParseAdd(HoyolabOptions.UserAgentOversea);
         client.DefaultRequestHeaders.Accept.ParseAdd(MediaTypeNames.Application.Json);
         client.DefaultRequestHeaders.Add("x-rpc-app_version", SaltConstants.OSVersion);
         client.DefaultRequestHeaders.Add("x-rpc-client_type", "5");
-        client.DefaultRequestHeaders.Add("x-rpc-language", "zh-cn");
+        client.DefaultRequestHeaders.Add("x-rpc-language", serviceProvider.GetRequiredService<CultureOptions>().LanguageCode);
         client.DefaultRequestHeaders.Add("x-rpc-device_id", HoyolabOptions.DeviceId36);
     }
 

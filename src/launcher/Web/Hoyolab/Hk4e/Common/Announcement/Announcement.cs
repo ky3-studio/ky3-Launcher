@@ -88,7 +88,7 @@ internal sealed class Announcement : AnnouncementContent, INotifyPropertyChanged
         string suffix = isStart ? SH.WebAnnouncementTimeSuffixBegin : SH.WebAnnouncementTimeSuffixEnd;
 
         return days > 0
-            ? $"{days}\u5929 {hours:D2}:{minutes:D2}:{seconds:D2} {suffix}"
+            ? SH.FormatWebAnnouncementTimeDays(days, $"{hours:D2}:{minutes:D2}:{seconds:D2} {suffix}")
             : $"{hours:D2}:{minutes:D2}:{seconds:D2} {suffix}";
     }
 

@@ -127,7 +127,7 @@
                                 <ScrollViewer Grid.Row="1" Padding="16,0,16,16">
                                     <StackPanel Spacing="16">
                                         <StackPanel Spacing="8" Visibility="{Binding FiveStarWeapons.Count, Converter={StaticResource Int32ToVisibilityConverter}}">
-                                            <TextBlock FontWeight="Bold" Foreground="#FFB13E" Text="&#x4E94;&#x661F;"/>
+                                            <TextBlock FontWeight="Bold" Foreground="#FFB13E" Text="{shuxm:ResourceString Name=ViewInventoryStar5}"/>
                                             <ItemsRepeater ItemsSource="{Binding FiveStarWeapons}">
                                                 <ItemsRepeater.Layout>
                                                     <UniformGridLayout ItemsStretch="None" MinColumnSpacing="8" MinItemHeight="120" MinItemWidth="96" MinRowSpacing="8"/>
@@ -158,7 +158,7 @@
                                         </StackPanel>
 
                                         <StackPanel Spacing="8" Visibility="{Binding FourStarWeapons.Count, Converter={StaticResource Int32ToVisibilityConverter}}">
-                                            <TextBlock FontWeight="Bold" Foreground="#D28FD6" Text="&#x56DB;&#x661F;"/>
+                                            <TextBlock FontWeight="Bold" Foreground="#D28FD6" Text="{shuxm:ResourceString Name=ViewInventoryStar4}"/>
                                             <ItemsRepeater ItemsSource="{Binding FourStarWeapons}">
                                                 <ItemsRepeater.Layout>
                                                     <UniformGridLayout ItemsStretch="None" MinColumnSpacing="8" MinItemHeight="120" MinItemWidth="96" MinRowSpacing="8"/>
@@ -189,7 +189,7 @@
                                         </StackPanel>
 
                                         <StackPanel Spacing="8" Visibility="{Binding ThreeStarWeapons.Count, Converter={StaticResource Int32ToVisibilityConverter}}">
-                                            <TextBlock FontWeight="Bold" Foreground="#72A8D2" Text="&#x4E09;&#x661F;"/>
+                                            <TextBlock FontWeight="Bold" Foreground="#72A8D2" Text="{shuxm:ResourceString Name=ViewInventoryStar3}"/>
                                             <ItemsRepeater ItemsSource="{Binding ThreeStarWeapons}">
                                                 <ItemsRepeater.Layout>
                                                     <UniformGridLayout ItemsStretch="None" MinColumnSpacing="8" MinItemHeight="120" MinItemWidth="96" MinRowSpacing="8"/>
@@ -232,7 +232,7 @@
                                     <Button Command="{Binding BackToListCommand}" HorizontalAlignment="Left">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <FontIcon FontSize="14" Glyph="&#xE72B;"/>
-                                            <TextBlock Text="&#x8FD4;&#x56DE;&#x5217;&#x8868;"/>
+                                            <TextBlock Text="{shuxm:ResourceString Name=ViewInventoryBackToList}"/>
                                         </StackPanel>
                                     </Button>
                                 </Grid>
@@ -273,7 +273,7 @@
 
                                         <Border Padding="20" Style="{ThemeResource BorderShimmerStyle}" Visibility="{Binding SelectedWeapon.Description, Converter={StaticResource EmptyObjectToVisibilityConverter}}">
                                             <StackPanel Spacing="4">
-                                                <TextBlock FontWeight="SemiBold" Text="&#x6B66;&#x5668;&#x63CF;&#x8FF0;"/>
+                                                <TextBlock FontWeight="SemiBold" Text="{shuxm:ResourceString Name=ViewInventoryWeaponDescription}"/>
                                                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{Binding SelectedWeapon.Description}" TextWrapping="Wrap"/>
                                             </StackPanel>
                                         </Border>

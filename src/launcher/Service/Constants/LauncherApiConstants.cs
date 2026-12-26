@@ -42,5 +42,18 @@ internal static class LauncherApiConstants
 
     internal static string GameContentBiz => IsOverseaHomeApi ? GameContentBizOversea : GameContentBizChinese;
 
-    private static string HomeApiLanguageCode => CultureInfo.CurrentCulture.Name.ToLowerInvariant();
+    private static string HomeApiLanguageCode
+    {
+        get
+        {
+            string locale = LocaleNames.GetLocaleName(CultureInfo.CurrentCulture);
+            // LocaleNames falls back to CHS for unsupported cultures; oversea API should fall back to en-us instead.
+            if (IsOverseaHomeApi && string.Equals(locale, LocaleNames.CHS, StringComparison.Ordinal))
+            {
+                return "en-us";
+            }
+
+            return LocaleNames.TryGetLanguageCodeFromLocaleName(locale, out string? code) ? code : "en-us";
+        }
+    }
 }

@@ -23,39 +23,41 @@ internal sealed partial class MetadataOptions
     [GeneratedConstructor]
     public partial MetadataOptions(IServiceProvider serviceProvider);
 
-    private string BundledResourceDirectory
+    private IEnumerable<string> GetFallbackResourceDirectories()
     {
-        get
+        HashSet<string> seen = new(StringComparer.OrdinalIgnoreCase);
+        string[] locales = [cultureOptions.LocaleName, LocaleNames.EN, LocaleNames.CHS];
+
+        foreach (string locale in locales)
         {
-            string candidate = Path.Combine(BundledResourceRoot, cultureOptions.LocaleName);
-            if (Directory.Exists(candidate))
+            if (seen.Add(locale))
             {
-                return candidate;
+                string dir = Path.Combine(BundledResourceRoot, locale);
+                if (Directory.Exists(dir))
+                {
+                    yield return dir;
+                }
             }
-
-            string english = Path.Combine(BundledResourceRoot, LocaleNames.EN);
-            if (Directory.Exists(english))
-            {
-                return english;
-            }
-
-            return Path.Combine(BundledResourceRoot, LocaleNames.CHS);
         }
     }
 
     public Stream? TryGetBundledResourceStream(string fileNameWithExtension)
     {
-        string path = Path.Combine(BundledResourceDirectory, fileNameWithExtension);
-        if (File.Exists(path))
-        {
-            return File.OpenRead(path);
-        }
-
         string baseName = Path.GetFileNameWithoutExtension(fileNameWithExtension);
-        string wrappedPath = Path.Combine(BundledResourceDirectory, baseName, fileNameWithExtension);
-        if (File.Exists(wrappedPath))
+
+        foreach (string resourceDir in GetFallbackResourceDirectories())
         {
-            return File.OpenRead(wrappedPath);
+            string path = Path.Combine(resourceDir, fileNameWithExtension);
+            if (File.Exists(path))
+            {
+                return File.OpenRead(path);
+            }
+
+            string wrappedPath = Path.Combine(resourceDir, baseName, fileNameWithExtension);
+            if (File.Exists(wrappedPath))
+            {
+                return File.OpenRead(wrappedPath);
+            }
         }
 
         return null;
@@ -63,25 +65,33 @@ internal sealed partial class MetadataOptions
 
     public (string FileName, byte[] Data)[] GetBundledScatteredResources(string directoryName)
     {
-        string dir = Path.Combine(BundledResourceDirectory, directoryName);
-        if (!Directory.Exists(dir))
+        foreach (string resourceDir in GetFallbackResourceDirectories())
         {
-            return [];
-        }
-
-        List<(string, byte[])> result = [];
-        foreach (string path in Directory.EnumerateFiles(dir, "*.json", SearchOption.TopDirectoryOnly))
-        {
-            try
-            {
-                result.Add((Path.GetFileName(path), File.ReadAllBytes(path)));
-            }
-            catch
+            string dir = Path.Combine(resourceDir, directoryName);
+            if (!Directory.Exists(dir))
             {
                 continue;
             }
+
+            List<(string, byte[])> result = [];
+            foreach (string path in Directory.EnumerateFiles(dir, "*.json", SearchOption.TopDirectoryOnly))
+            {
+                try
+                {
+                    result.Add((Path.GetFileName(path), File.ReadAllBytes(path)));
+                }
+                catch
+                {
+                    continue;
+                }
+            }
+
+            if (result.Count > 0)
+            {
+                return [.. result];
+            }
         }
 
-        return [.. result];
+        return [];
     }
 }

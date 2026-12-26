@@ -47,6 +47,12 @@ internal static class LauncherApiConstants
         get
         {
             string locale = LocaleNames.GetLocaleName(CultureInfo.CurrentCulture);
+            // LocaleNames falls back to CHS for unsupported cultures; oversea API should fall back to en-us instead.
+            if (IsOverseaHomeApi && string.Equals(locale, LocaleNames.CHS, StringComparison.Ordinal))
+            {
+                return "en-us";
+            }
+
             return LocaleNames.TryGetLanguageCodeFromLocaleName(locale, out string? code) ? code : "en-us";
         }
     }

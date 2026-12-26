@@ -31,18 +31,17 @@ internal sealed partial class CultureOptions : DbStoreOptions
 
     public string LocaleName { get => LocaleNames.GetLocaleName(CurrentCulture.Value); }
 
-    [field: AllowNull]
-    [field: MaybeNull]
     public string LanguageCode
     {
         get
         {
-            if (field is null && !LocaleNames.TryGetLanguageCodeFromLocaleName(LocaleName, out field))
+            string localeName = LocaleName;
+            if (!LocaleNames.TryGetLanguageCodeFromLocaleName(localeName, out string? languageCode))
             {
-                throw new KeyNotFoundException($"Invalid localeName: '{LocaleName}'");
+                throw new KeyNotFoundException($"Invalid localeName: '{localeName}'");
             }
 
-            return field;
+            return languageCode;
         }
     }
 }

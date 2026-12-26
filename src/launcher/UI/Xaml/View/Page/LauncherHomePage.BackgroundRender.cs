@@ -18,7 +18,6 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using System.IO;
-using System.Net.Http;
 using System.Numerics;
 using Windows.Storage.Streams;
 using Windows.UI;
@@ -29,7 +28,14 @@ internal sealed partial class LauncherHomePage
 {
     private async void ShowBackground(int index, bool forceNoAnimation = false)
     {
-        await ShowBackgroundAsync(index, forceNoAnimation);
+        try
+        {
+            await ShowBackgroundAsync(index, forceNoAnimation);
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+        }
     }
 
     private async Task ShowBackgroundAsync(int index, bool forceNoAnimation = false)
@@ -117,7 +123,7 @@ internal sealed partial class LauncherHomePage
         {
             BitmapImage bmp = new();
             using InMemoryRandomAccessStream stream = new();
-            DataWriter writer = new(stream.GetOutputStreamAt(0));
+            using DataWriter writer = new(stream.GetOutputStreamAt(0));
             writer.WriteBytes(data);
             await writer.StoreAsync();
             writer.DetachStream();
@@ -151,16 +157,17 @@ internal sealed partial class LauncherHomePage
             string diskPath = GetBgImageCachePath(themeUrl);
             if (!File.Exists(diskPath))
             {
-                using HttpClient client = _httpClientFactory!.CreateClient();
-                client.Timeout = TimeSpan.FromSeconds(LauncherApiConstants.ImageDownloadTimeoutSeconds);
-                byte[] data = await client.GetByteArrayAsync(themeUrl);
-                Directory.CreateDirectory(BgCacheDir);
-                await File.WriteAllBytesAsync(diskPath, data);
+                await EnsureFileCachedAsync(themeUrl, diskPath);
+            }
+
+            if (!File.Exists(diskPath))
+            {
+                return;
             }
 
             BitmapImage themeBmp = new(new Uri(diskPath));
 
-            if (_mainView != null && s_currentBgIndex == index)
+            if (_mainView != null && s_currentBgIndex == index && _isPageActive && s_isVideoMode)
             {
                 _mainView.LauncherBackgroundTheme.Source = themeBmp;
                 _mainView.LauncherBackgroundTheme.Opacity = 1;
@@ -347,8 +354,15 @@ internal sealed partial class LauncherHomePage
             return;
         }
 
+        if (_bgTimer != null)
+        {
+            _bgTimer.Stop();
+            _bgTimer.Tick -= OnBgTimerTick;
+            _bgTimer = null;
+        }
+
         s_isVideoMode = false;
-        int intervalSeconds = _appOptions?.BackgroundSwitchInterval.Value ?? 8;
+        int intervalSeconds = _appOptions?.BackgroundSwitchInterval.Value ?? LauncherApiConstants.BackgroundSwitchDefaultSeconds;
         _bgTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(intervalSeconds) };
         _bgTimer.Tick += OnBgTimerTick;
         _bgTimer.Start();

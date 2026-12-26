@@ -58,10 +58,10 @@ internal sealed class Announcement : AnnouncementContent, INotifyPropertyChanged
     {
         get
         {
-            DateTimeOffset currentTime = DateTimeOffset.UtcNow;
+            DateTimeOffset currentTime = DateTimeOffset.UtcNow + ServerTimeOffset;
             TimeSpan current = currentTime - StartTime;
             TimeSpan total = EndTime - StartTime;
-            return current / total;
+            return total <= TimeSpan.Zero ? 0D : current / total;
         }
     }
 

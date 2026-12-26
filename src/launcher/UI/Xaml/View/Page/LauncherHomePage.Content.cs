@@ -196,9 +196,14 @@ internal sealed partial class LauncherHomePage
             BgPauseIcon.Text = "\u25b6";
             AnimateVideoOut(() =>
             {
+                if (!_isPageActive || s_isVideoMode)
+                {
+                    return;
+                }
+
                 StopVideo();
                 LoadBgIndicators();
-                BgIndicators.Visibility = Visibility.Visible;
+                BgIndicators.Visibility = s_backgroundList.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
                 StartBgAutoSwitch();
             });
         }
@@ -302,7 +307,8 @@ internal sealed partial class LauncherHomePage
 
     private static string BuildVideoHtml(string videoSrc)
     {
-        return "<!DOCTYPE html><html><head><style>*{margin:0;padding:0;overflow:hidden;background:transparent}video{width:100vw;height:100vh;object-fit:cover}</style></head><body><video autoplay loop muted playsinline src=\"" + videoSrc + "\"></video></body></html>";
+        string encodedSrc = System.Net.WebUtility.HtmlEncode(videoSrc);
+        return "<!DOCTYPE html><html><head><style>*{margin:0;padding:0;overflow:hidden;background:transparent}video{width:100vw;height:100vh;object-fit:cover}</style></head><body><video autoplay loop muted playsinline src=\"" + encodedSrc + "\"></video></body></html>";
     }
 
     private void Banner_PointerEntered(object sender, PointerRoutedEventArgs e)
@@ -455,6 +461,11 @@ internal sealed partial class LauncherHomePage
 
         DispatcherQueue.TryEnqueue(() =>
         {
+            if (!_isPageActive)
+            {
+                return;
+            }
+
             _bannerTimer?.Stop();
 
             _bannerList.Clear();
@@ -529,7 +540,14 @@ internal sealed partial class LauncherHomePage
             BannerPrevBtn.Visibility = Visibility.Visible;
             BannerNextBtn.Visibility = Visibility.Visible;
 
-            _bannerTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
+            if (_bannerTimer != null)
+            {
+                _bannerTimer.Stop();
+                _bannerTimer.Tick -= OnBannerTimerTick;
+                _bannerTimer = null;
+            }
+
+            _bannerTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(LauncherApiConstants.BannerRotationSeconds) };
             _bannerTimer.Tick += OnBannerTimerTick;
             _bannerTimer.Start();
         }
@@ -614,14 +632,34 @@ internal sealed partial class LauncherHomePage
 
     private async void Banner_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        if (_currentBannerIndex >= 0 && _currentBannerIndex < _bannerList.Count)
+        try
         {
-            string link = _bannerList[_currentBannerIndex].Link;
-            if (!string.IsNullOrEmpty(link))
+            if (_currentBannerIndex >= 0 && _currentBannerIndex < _bannerList.Count)
             {
-                await Windows.System.Launcher.LaunchUriAsync(new Uri(link));
+                string link = _bannerList[_currentBannerIndex].Link;
+                if (TryCreateHttpUri(link, out Uri? uri))
+                {
+                    await Windows.System.Launcher.LaunchUriAsync(uri);
+                }
             }
         }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+        }
+    }
+
+    private static bool TryCreateHttpUri(string link, [NotNullWhen(true)] out Uri? uri)
+    {
+        if (!string.IsNullOrEmpty(link)
+            && Uri.TryCreate(link, UriKind.Absolute, out uri)
+            && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+        {
+            return true;
+        }
+
+        uri = null;
+        return false;
     }
 
     private void Tab_PointerPressed(object sender, PointerRoutedEventArgs e)
@@ -633,6 +671,18 @@ internal sealed partial class LauncherHomePage
     }
 
     private async void ShowTab(string tab)
+    {
+        try
+        {
+            await ShowTabAsync(tab);
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+        }
+    }
+
+    private async Task ShowTabAsync(string tab)
     {
         if (tab == _currentTab && PostList.Children.Count > 0)
         {
@@ -661,6 +711,11 @@ internal sealed partial class LauncherHomePage
         PostList.Translation = new Vector3(0, 8, 0);
 
         await Task.Delay(150);
+
+        if (_currentTab != tab || !_isPageActive)
+        {
+            return;
+        }
 
         List<PostData> posts = tab switch
         {
@@ -700,9 +755,16 @@ internal sealed partial class LauncherHomePage
             string link = post.Link;
             row.PointerPressed += async (_, _) =>
             {
-                if (!string.IsNullOrEmpty(link))
+                try
                 {
-                    await Windows.System.Launcher.LaunchUriAsync(new Uri(link));
+                    if (TryCreateHttpUri(link, out Uri? uri))
+                    {
+                        await Windows.System.Launcher.LaunchUriAsync(uri);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    SentrySdk.CaptureException(ex);
                 }
             };
             row.PointerEntered += (s, _) =>
@@ -732,7 +794,7 @@ internal sealed partial class LauncherHomePage
         _isLaunchButtonHovered = true;
         LaunchButton.CenterPoint = new Vector3((float)(LaunchButton.ActualWidth / 2), (float)(LaunchButton.ActualHeight / 2), 0);
         LaunchButton.Scale = new Vector3(1.06f, 1.06f, 1);
-        AnimateLaunchButtonColors(hovered: true);
+        UpdateLaunchButtonState();
     }
 
     private void LaunchButton_PointerExited(object sender, PointerRoutedEventArgs e)
@@ -784,6 +846,14 @@ internal sealed partial class LauncherHomePage
     private void UpdateLaunchButtonState()
     {
         bool isGameRunning = LaunchOptions.IsGameRunning?.Value ?? false;
+
+        if (_lastLaunchButtonRunning == isGameRunning && _lastLaunchButtonHovered == _isLaunchButtonHovered)
+        {
+            return;
+        }
+
+        _lastLaunchButtonRunning = isGameRunning;
+        _lastLaunchButtonHovered = _isLaunchButtonHovered;
 
         if (isGameRunning)
         {

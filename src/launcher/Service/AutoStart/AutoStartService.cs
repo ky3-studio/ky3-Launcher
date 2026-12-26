@@ -21,6 +21,8 @@ namespace Launcher.Service;
 internal sealed partial class AutoStartService
 {
     private const string TaskName = "Launcher AutoStart";
+    private static readonly object HelperLoadLock = new();
+    private static IntPtr s_helperHandle;
 
     public AutoStartService(IServiceProvider serviceProvider) { }
 
@@ -200,7 +202,10 @@ internal sealed partial class AutoStartService
         {
             if (enable)
             {
-                RegisterAutoStartTask(runElevated);
+                if (!RegisterAutoStartTask(runElevated))
+                {
+                    return;
+                }
             }
             else
             {
@@ -241,35 +246,49 @@ internal sealed partial class AutoStartService
     private static bool TryUseNativeHelper(out string? reason)
     {
         reason = null;
-        try
+        if (Volatile.Read(ref s_helperHandle) != IntPtr.Zero)
         {
-            string exeDir = Path.GetDirectoryName(System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty) ?? string.Empty;
-            string helperPath = Path.Combine(exeDir, "Runner.dll");
-            if (!File.Exists(helperPath))
-            {
-                reason = "Runner.dll not found.";
-                IMessenger messenger = Ioc.Default.GetRequiredService<IMessenger>();
-                messenger.Send(InfoBarMessage.Error("AutoStart feature is unavailable because Runner.dll is missing."));
-                return false;
-            }
-
-            IntPtr h = NativeMethods.LoadLibrary(helperPath);
-            if (h == IntPtr.Zero)
-            {
-                reason = $"LoadLibrary failed: {Marshal.GetLastWin32Error()}";
-                return false;
-            }
-
             return true;
         }
-        catch (Exception ex)
+
+        lock (HelperLoadLock)
         {
-            reason = ex.Message;
-            return false;
+            if (s_helperHandle != IntPtr.Zero)
+            {
+                return true;
+            }
+
+            try
+            {
+                string exeDir = Path.GetDirectoryName(System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty) ?? string.Empty;
+                string helperPath = Path.Combine(exeDir, "Runner.dll");
+                if (!File.Exists(helperPath))
+                {
+                    reason = "Runner.dll not found.";
+                    IMessenger messenger = Ioc.Default.GetRequiredService<IMessenger>();
+                    messenger.Send(InfoBarMessage.Error("AutoStart feature is unavailable because Runner.dll is missing."));
+                    return false;
+                }
+
+                IntPtr h = NativeMethods.LoadLibrary(helperPath);
+                if (h == IntPtr.Zero)
+                {
+                    reason = $"LoadLibrary failed: {Marshal.GetLastWin32Error()}";
+                    return false;
+                }
+
+                s_helperHandle = h;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                reason = ex.Message;
+                return false;
+            }
         }
     }
 
-    private static void RegisterAutoStartTask(bool runElevated)
+    private static bool RegisterAutoStartTask(bool runElevated)
     {
         string exePath = System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty;
         if (string.IsNullOrEmpty(exePath) || !File.Exists(exePath))
@@ -283,17 +302,15 @@ internal sealed partial class AutoStartService
             {
                 _ = NativeMethods.delete_auto_start_task_for_this_user();
 
-                bool ok = NativeMethods.create_auto_start_task_for_this_user(runElevated ? 1 : 0);
-                if (ok)
-                {
-                    return;
-                }
+                return NativeMethods.create_auto_start_task_for_this_user(runElevated ? 1 : 0);
             }
             catch (Exception ex)
             {
                 try { SentrySdk.CaptureException(ex); } catch (Exception) { }
             }
         }
+
+        return false;
     }
 
     private static void UnregisterAutoStartTask()

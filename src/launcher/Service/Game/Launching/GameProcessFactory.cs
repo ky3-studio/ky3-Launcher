@@ -242,7 +242,7 @@ internal sealed partial class GameProcessFactory
         if (!uint.TryParse(pidStr, out uint pid))
             throw new InvalidOperationException(SH.ServiceGameLaunchingInvalidProcessId);
 
-        nint handle = NativeMethods.OpenProcess(0x00101000, false, pid);
+        nint handle = NativeMethods.OpenProcess(0x00101001, false, pid);
         if (handle == nint.Zero)
             throw new InvalidOperationException(SH.ServiceGameLaunchingCannotConnectToProcess);
 
@@ -279,7 +279,13 @@ internal sealed partial class GameProcessFactory
             return false;
         }
 
-        _ = NativeMethods.WaitForSingleObject(hThread, 10000);
+        uint waitResult = NativeMethods.WaitForSingleObject(hThread, 10000);
+        if (waitResult != 0)
+        {
+            NativeMethods.CloseHandle(hThread);
+            // Do not free remoteMem while the remote LoadLibraryW thread may still be reading it.
+            return false;
+        }
 
         uint loadResult = 0;
         NativeMethods.GetExitCodeThread(hThread, out loadResult);

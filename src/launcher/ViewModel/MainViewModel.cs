@@ -15,6 +15,7 @@ using Launcher.Core.LifeCycle;
 using Launcher.Core.Logging;
 using Launcher.Service;
 using Launcher.Service.BackgroundActivity;
+using Launcher.Service.Constants;
 using Launcher.Service.Metadata;
 using Launcher.Service.Notification;
 using Launcher.Service.RedeemCode;
@@ -41,6 +42,7 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
     private readonly IContentDialogFactory contentDialogFactory;
     private readonly ITaskContext taskContext;
     private readonly IMessenger messenger;
+    private CancellationTokenSource? updateCheckCts;
 
     internal static readonly SemaphoreSlim s_patchDownloadLock = new(1, 1);
 
@@ -81,9 +83,27 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
         RedeemCodeService.RefreshAsync().SafeForget();
 #pragma warning restore CA2012
         CheckAndPrepareUpdateAsync().SafeForget();
-        StartPeriodicUpdateCheckAsync().SafeForget();
+        CancellationTokenSource nextCts = CancellationTokenSource.CreateLinkedTokenSource(token);
+        CancellationTokenSource? previousCts = Interlocked.Exchange(ref updateCheckCts, nextCts);
+        if (previousCts is not null)
+        {
+            previousCts.Cancel();
+            previousCts.Dispose();
+        }
+
+        StartPeriodicUpdateCheckAsync(nextCts.Token).SafeForget();
 
         return true;
+    }
+
+    protected override void UninitializeOverride()
+    {
+        CancellationTokenSource? cts = Interlocked.Exchange(ref updateCheckCts, null);
+        if (cts is not null)
+        {
+            cts.Cancel();
+            cts.Dispose();
+        }
     }
 
     private static void CleanUpdateCache()
@@ -146,17 +166,23 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
         }
     }
 
-    private async Task StartPeriodicUpdateCheckAsync()
+    private async Task StartPeriodicUpdateCheckAsync(CancellationToken token)
     {
-        using PeriodicTimer timer = new(TimeSpan.FromMinutes(30));
-        while (await timer.WaitForNextTickAsync().ConfigureAwait(false))
+        try
         {
-            if (IsUpdateReady)
+            using PeriodicTimer timer = new(TimeSpan.FromMinutes(LauncherApiConstants.UpdateCheckIntervalMinutes));
+            while (await timer.WaitForNextTickAsync(token).ConfigureAwait(false))
             {
-                break;
-            }
+                if (IsUpdateReady)
+                {
+                    break;
+                }
 
-            await CheckAndPrepareUpdateAsync(skipDelay: true).ConfigureAwait(false);
+                await CheckAndPrepareUpdateAsync(skipDelay: true).ConfigureAwait(false);
+            }
+        }
+        catch (OperationCanceledException)
+        {
         }
     }
 
@@ -324,6 +350,7 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
             using HttpClient client = new(handler) { Timeout = Timeout.InfiniteTimeSpan };
 
             const int maxRetries = 5;
+            bool downloaded = false;
             for (int attempt = 0; attempt < maxRetries; attempt++)
             {
                 try
@@ -383,12 +410,18 @@ internal sealed partial class MainViewModel : Abstraction.ViewModel, IDisposable
                         }
                     }
 
+                    downloaded = true;
                     break;
                 }
                 catch (Exception) when (attempt < maxRetries - 1)
                 {
                     await Task.Delay(2000 * (attempt + 1), token).ConfigureAwait(false);
                 }
+            }
+
+            if (!downloaded || !File.Exists(patchZipPath))
+            {
+                return false;
             }
 
             progress?.Report(92);

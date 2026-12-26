@@ -158,29 +158,11 @@ internal sealed partial class SettingViewModel : Abstraction.ViewModel, INavigat
             AppOptions options = appOptionsInstance;
             appOptions = options;
 
-            options.RunElevated.PropertyChanged += (s, e) =>
-            {
-                try
-                {
-                    taskContext.InvokeOnMainThread(() => OnPropertyChanged(nameof(RunElevated)));
-                }
-                catch (Exception ex)
-                {
-                    SentrySdk.CaptureException(ex);
-                }
-            };
+            options.RunElevated.PropertyChanged -= OnRunElevatedPropertyChanged;
+            options.RunElevated.PropertyChanged += OnRunElevatedPropertyChanged;
 
-            options.IsStartupEnabled.PropertyChanged += (s, e) =>
-            {
-                try
-                {
-                    taskContext.InvokeOnMainThread(() => OnPropertyChanged(nameof(IsStartupEnabled)));
-                }
-                catch (Exception ex)
-                {
-                    SentrySdk.CaptureException(ex);
-                }
-            };
+            options.IsStartupEnabled.PropertyChanged -= OnStartupEnabledPropertyChanged;
+            options.IsStartupEnabled.PropertyChanged += OnStartupEnabledPropertyChanged;
 
             OnPropertyChanged(nameof(RunElevated));
             OnPropertyChanged(nameof(IsStartupEnabled));
@@ -294,16 +276,61 @@ internal sealed partial class SettingViewModel : Abstraction.ViewModel, INavigat
 
         ctx.DispatcherQueue.TryEnqueue(() =>
         {
-            Process.Start(startInfo);
-            Application.Current.Exit();
+            try
+            {
+                Process.Start(startInfo);
+                Application.Current.Exit();
+            }
+            catch (System.ComponentModel.Win32Exception w32) when (w32.NativeErrorCode == 1223)
+            {
+                // User cancelled UAC prompt
+            }
+            catch (Exception ex)
+            {
+                SentrySdk.CaptureException(ex);
+                messenger.Send(InfoBarMessage.Warning(SH.ViewModelMainUpdateRestartFailed));
+            }
         });
     }
 
     [Command("RestartAsElevatedCommand")]
     private void RestartAsElevated()
     {
-        SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateUI("Restart as elevated", "NotifyIconViewModel.Command"));
+        SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateUI("Restart as elevated", "SettingViewModel.Command"));
         NativeMethods.RestartAsAdministrator();
+    }
+
+    protected override void UninitializeOverride()
+    {
+        if (appOptions is not null)
+        {
+            appOptions.RunElevated.PropertyChanged -= OnRunElevatedPropertyChanged;
+            appOptions.IsStartupEnabled.PropertyChanged -= OnStartupEnabledPropertyChanged;
+        }
+    }
+
+    private void OnRunElevatedPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        try
+        {
+            taskContext.InvokeOnMainThread(() => OnPropertyChanged(nameof(RunElevated)));
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+        }
+    }
+
+    private void OnStartupEnabledPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        try
+        {
+            taskContext.InvokeOnMainThread(() => OnPropertyChanged(nameof(IsStartupEnabled)));
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+        }
     }
 
     [Command("CreateDesktopShortcutCommand")]

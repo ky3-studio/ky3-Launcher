@@ -45,7 +45,10 @@ internal static partial class ServiceCollectionExtension
 #pragma warning disable CA5359
                             typedHandler.SslOptions = new System.Net.Security.SslClientAuthenticationOptions
                             {
-                                RemoteCertificateValidationCallback = (_, _, _, _) => true,
+                                RemoteCertificateValidationCallback = static (sender, _, _, sslPolicyErrors) =>
+                                    sslPolicyErrors == System.Net.Security.SslPolicyErrors.None
+                                    || (sender is System.Net.Security.SslStream sslStream
+                                        && Service.RemoteConfig.BackendApiRoutes.IsSelfSignedBackendHost(sslStream.TargetHostName)),
                             };
 #pragma warning restore CA5359
                         })

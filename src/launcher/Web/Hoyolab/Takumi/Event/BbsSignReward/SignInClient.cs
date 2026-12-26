@@ -125,7 +125,7 @@ internal sealed partial class SignInClient : ISignInClient
     public async ValueTask<Response<SignInResult>> SignAsync(UserAndUid userAndUid, CancellationToken token = default)
     {
         HttpRequestMessageBuilder builder = httpRequestMessageBuilderFactory.Create()
-            .SetRequestUri(apiEndpoints.LunaSolSign())
+            .SetRequestUri(apiEndpoints.LunaSolSign(cultureOptions.LanguageCode))
             .SetUserCookieAndFpHeader(userAndUid, CookieType.CookieToken)
             .SetHeader("x-rpc-signgame", "hk4e")
             .PostJson(new SignInData(apiEndpoints, userAndUid.Uid));

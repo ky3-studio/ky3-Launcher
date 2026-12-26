@@ -42,5 +42,12 @@ internal static class LauncherApiConstants
 
     internal static string GameContentBiz => IsOverseaHomeApi ? GameContentBizOversea : GameContentBizChinese;
 
-    private static string HomeApiLanguageCode => CultureInfo.CurrentCulture.Name.ToLowerInvariant();
+    private static string HomeApiLanguageCode
+    {
+        get
+        {
+            string locale = LocaleNames.GetLocaleName(CultureInfo.CurrentCulture);
+            return LocaleNames.TryGetLanguageCodeFromLocaleName(locale, out string? code) ? code : "en-us";
+        }
+    }
 }

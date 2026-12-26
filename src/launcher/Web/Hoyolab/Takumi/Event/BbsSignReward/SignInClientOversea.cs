@@ -62,7 +62,7 @@ internal sealed partial class SignInClientOversea : ISignInClient
     public async ValueTask<Response<SignInResult>> SignAsync(UserAndUid userAndUid, CancellationToken token = default)
     {
         HttpRequestMessageBuilder builder = httpRequestMessageBuilderFactory.Create()
-            .SetRequestUri(apiEndpoints.LunaSolSign())
+            .SetRequestUri(apiEndpoints.LunaSolSign(cultureOptions.LanguageCode))
             .SetUserCookieAndFpHeader(userAndUid, CookieType.CookieToken)
             .PostJson(new SignInData(apiEndpoints, userAndUid.Uid));
 

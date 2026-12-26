@@ -261,7 +261,7 @@
                                                     <!--  Stories List  -->
                                                     <Border Padding="16" Style="{ThemeResource BorderShimmerStyle}">
                                                         <StackPanel Spacing="12">
-                                                            <TextBlock Style="{StaticResource BaseTextBlockStyle}" Text="任务列表"/>
+                                                            <TextBlock Style="{StaticResource BaseTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageWikiArchonQuestStoryList}"/>
                                                             <ItemsControl ItemsSource="{Binding Quests.CurrentItem.Stories}">
                                                                 <ItemsControl.ItemTemplate>
                                                                     <DataTemplate x:DataType="shmmq:ArchonQuestStory">

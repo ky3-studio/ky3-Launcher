@@ -25,7 +25,22 @@ internal sealed partial class MetadataOptions
 
     private string BundledResourceDirectory
     {
-        get => Path.Combine(BundledResourceRoot, cultureOptions.LocaleName);
+        get
+        {
+            string candidate = Path.Combine(BundledResourceRoot, cultureOptions.LocaleName);
+            if (Directory.Exists(candidate))
+            {
+                return candidate;
+            }
+
+            string english = Path.Combine(BundledResourceRoot, LocaleNames.EN);
+            if (Directory.Exists(english))
+            {
+                return english;
+            }
+
+            return Path.Combine(BundledResourceRoot, LocaleNames.CHS);
+        }
     }
 
     public Stream? TryGetBundledResourceStream(string fileNameWithExtension)

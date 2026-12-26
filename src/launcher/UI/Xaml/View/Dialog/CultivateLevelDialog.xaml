@@ -227,7 +227,7 @@
                                     Grid.Column="2"
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
-                                    Content="已突破"
+                                    Content="{shuxm:ResourceString Name=ViewDialogCultivateLevelAscended}"
                                     IsChecked="{Binding WeaponAscended, Mode=TwoWay}"
                                     Visibility="{Binding WeaponPromotionAvailable, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 <NumberBox

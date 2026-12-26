@@ -57,8 +57,6 @@ internal sealed partial class LauncherHomePage
 
             if (backgroundChanged)
             {
-                s_bgImageCache.Clear();
-                s_themeImageCache.Clear();
                 s_cachedFirstBitmap = null;
             }
 
@@ -159,7 +157,8 @@ internal sealed partial class LauncherHomePage
             return url;
         }
 
-        return url + "?x-oss-process=image/format,png";
+        string separator = url.Contains('?') ? "&" : "?";
+        return url + separator + "x-oss-process=image/format,png";
     }
 
     private async Task LoadCustomBackgroundAsync()
@@ -221,13 +220,11 @@ internal sealed partial class LauncherHomePage
                 s_dataInitialized = false;
                 s_cachedFirstBitmap = null;
                 s_backgroundList.Clear();
-                s_bgImageCache.Clear();
-                s_themeImageCache.Clear();
                 s_lastShowDynamic = currentShowDynamic;
                 s_lastShowStatic = currentShowStatic;
             }
 
-            if (s_dataInitialized && s_backgroundList.Count > 0 && s_bgImageCache.ContainsKey(0))
+            if (s_dataInitialized && s_backgroundList.Count > 0 && File.Exists(GetBgImageCachePath(s_backgroundList[0].ImageUrl)))
             {
                 if (s_cachedFirstBitmap == null)
                 {
@@ -278,27 +275,6 @@ internal sealed partial class LauncherHomePage
                 _mainView.LauncherBackgroundImage.Source = s_cachedFirstBitmap;
                 _mainView.LauncherBackgroundImage.Opacity = 1;
             }
-
-            _ = Task.Run(async () =>
-            {
-                for (int i = 0; i < cachedList.Count; i++)
-                {
-                    try
-                    {
-                        string path = GetBgImageCachePath(cachedList[i].ImageUrl);
-                        if (File.Exists(path))
-                        {
-                            s_bgImageCache[i] = await File.ReadAllBytesAsync(path);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        SentrySdk.AddBreadcrumb(BreadcrumbFactory2.CreateError(
-                            "Cache read failed", "LauncherHomePage",
-                            [("Error", ex.Message)]));
-                    }
-                }
-            });
 
             return true;
         }

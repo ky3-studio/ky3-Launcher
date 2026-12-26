@@ -21,7 +21,9 @@ internal sealed partial class LauncherHomePage
 {
     private static string GetApiCachePath()
     {
-        return Path.Combine(BgCacheDir, LauncherApiConstants.IsOverseaHomeApi ? "api_os.json" : "api_cn.json");
+        return Path.Combine(BgCacheDir, LauncherApiConstants.IsOverseaHomeApi
+            ? $"api_os_{HashToHex(LauncherApiConstants.GameInfoApi)}.json"
+            : "api_cn.json");
     }
 
     private static string GetBgImageCachePath(string imageUrl)
@@ -95,6 +97,7 @@ internal sealed partial class LauncherHomePage
 
     private async Task EnsureFileCachedAsync(string url, string cachePath)
     {
+        string? tempPath = null;
         try
         {
             if (File.Exists(cachePath) && new FileInfo(cachePath).Length > 1024)
@@ -107,12 +110,17 @@ internal sealed partial class LauncherHomePage
             byte[] data = await client.GetByteArrayAsync(url);
 
             Directory.CreateDirectory(BgCacheDir);
-            string tempPath = cachePath + ".tmp";
+            tempPath = $"{cachePath}.{Guid.NewGuid():N}.tmp";
             await File.WriteAllBytesAsync(tempPath, data);
             File.Move(tempPath, cachePath, true);
+            tempPath = null;
         }
         catch
         {
+            if (tempPath != null)
+            {
+                FileOperationSafe.TryDelete(tempPath);
+            }
         }
     }
 
@@ -122,9 +130,14 @@ internal sealed partial class LauncherHomePage
         {
             if (!Directory.Exists(BgCacheDir)) return;
 
-            HashSet<string> validFiles = new(StringComparer.OrdinalIgnoreCase) { "api_cn.json", "api_os.json" };
+            string currentApiFile = Path.GetFileName(GetApiCachePath());
+            HashSet<string> validFiles = new(StringComparer.OrdinalIgnoreCase) { "api_cn.json", currentApiFile };
             AddValidCacheFiles(validFiles, Path.Combine(BgCacheDir, "api_cn.json"), LauncherApiConstants.GameContentBizChinese);
-            AddValidCacheFiles(validFiles, Path.Combine(BgCacheDir, "api_os.json"), LauncherApiConstants.GameContentBizOversea);
+            foreach (string osApiFile in Directory.GetFiles(BgCacheDir, "api_os*.json"))
+            {
+                validFiles.Add(Path.GetFileName(osApiFile));
+                AddValidCacheFiles(validFiles, osApiFile, LauncherApiConstants.GameContentBizOversea);
+            }
             foreach (BackgroundInfo bg in s_backgroundList)
             {
                 validFiles.Add(Path.GetFileName(GetBgImageCachePath(bg.ImageUrl)));

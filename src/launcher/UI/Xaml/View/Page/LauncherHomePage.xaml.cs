@@ -13,6 +13,7 @@ using Launcher.Core.Logging;
 using Launcher.ViewModel.LauncherHome;
 using Launcher.Service;
 using Launcher.Service.BackgroundImage;
+using Launcher.Service.Constants;
 using System.IO;
 using System.Net.Http;
 
@@ -25,8 +26,6 @@ internal sealed partial class LauncherHomePage : ScopedPage
 {
     private static readonly string BgCacheDir = Path.Combine(LauncherRuntime.LocalCacheDirectory, "BgCache");
     private static readonly List<BackgroundInfo> s_backgroundList = [];
-    private static readonly Dictionary<int, byte[]> s_bgImageCache = [];
-    private static readonly Dictionary<int, byte[]> s_themeImageCache = [];
     private static BitmapImage? s_cachedFirstBitmap;
     private static bool s_dataInitialized;
     private static bool s_lastShowDynamic = true;
@@ -44,6 +43,8 @@ internal sealed partial class LauncherHomePage : ScopedPage
     private DispatcherTimer? _bgTimer;
     private DispatcherTimer? _gameProcessCheckTimer;
     private bool _isLaunchButtonHovered;
+    private bool? _lastLaunchButtonRunning;
+    private bool? _lastLaunchButtonHovered;
     private static bool s_isVideoMode;
     private bool _videoWebView2Ready;
     private Storyboard? _bgSlideStoryboard;
@@ -72,6 +73,18 @@ internal sealed partial class LauncherHomePage : ScopedPage
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
+        try
+        {
+            await OnLoadedAsync();
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+        }
+    }
+
+    private async Task OnLoadedAsync()
+    {
         _mainView = FindParent<MainView>(this);
         _isPageActive = true;
 
@@ -99,8 +112,6 @@ internal sealed partial class LauncherHomePage : ScopedPage
             s_dataInitialized = false;
             s_cachedFirstBitmap = null;
             s_backgroundList.Clear();
-            s_bgImageCache.Clear();
-            s_themeImageCache.Clear();
             s_lastShowDynamic = currentShowDynamic;
             s_lastShowStatic = currentShowStatic;
             typeChanged = true;
@@ -202,13 +213,20 @@ internal sealed partial class LauncherHomePage : ScopedPage
             }
         }
 
+        if (!_isPageActive)
+        {
+            return;
+        }
+
         if (_gameProcessCheckTimer == null)
         {
-            _gameProcessCheckTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            _gameProcessCheckTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(LauncherApiConstants.GameProcessCheckSeconds) };
             _gameProcessCheckTimer.Tick += GameProcessCheckTimer_Tick;
         }
 
         _gameProcessCheckTimer.Start();
+        _lastLaunchButtonRunning = null;
+        _lastLaunchButtonHovered = null;
         UpdateLaunchButtonState();
     }
 
@@ -367,8 +385,6 @@ internal sealed partial class LauncherHomePage : ScopedPage
         s_dataInitialized = false;
         s_cachedFirstBitmap = null;
         s_backgroundList.Clear();
-        s_bgImageCache.Clear();
-        s_themeImageCache.Clear();
         s_currentBgIndex = 0;
         _bgTimer?.Stop();
         _bgTimer = null;

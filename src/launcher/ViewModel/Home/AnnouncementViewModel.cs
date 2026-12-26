@@ -38,6 +38,7 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
     private readonly AppOptions appOptions;
 
     private DispatcherTimer? timeRefreshTimer;
+    private CancellationTokenSource? calendarCts;
 
     [GeneratedConstructor]
     public partial AnnouncementViewModel(IServiceProvider serviceProvider);
@@ -53,16 +54,29 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
 
     public void Receive(CalendarServerTimeZoneChangedMessage message)
     {
-        InitializeCalendarAsync(CancellationToken).SafeForget();
+        RestartCalendarInitialization(CancellationToken);
     }
 
     protected override ValueTask<bool> LoadOverrideAsync(CancellationToken token)
     {
         _ = CoreWebView2EnvironmentFactory.GetAsync();
         InitializeInGameAnnouncementAsync(token).SafeForget();
-        InitializeCalendarAsync(token).SafeForget();
+        RestartCalendarInitialization(token);
         UpdateGreetingText();
         return ValueTask.FromResult(true);
+    }
+
+    private void RestartCalendarInitialization(CancellationToken parentToken)
+    {
+        CancellationTokenSource next = CancellationTokenSource.CreateLinkedTokenSource(parentToken);
+        CancellationTokenSource? previous = Interlocked.Exchange(ref calendarCts, next);
+        if (previous is not null)
+        {
+            previous.Cancel();
+            previous.Dispose();
+        }
+
+        InitializeCalendarAsync(next.Token).SafeForget();
     }
 
     [SuppressMessage("", "SH003")]
@@ -101,11 +115,7 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
         {
             GreetingText = SH.ViewPageHomeGreetingTextEasterEgg;
         }
-        else if (rand is >= 6 and < 57)
-        {
-            GreetingText = SH.FormatViewPageHomeGreetingTextCommon2(LocalSetting.Get(SettingKeys.LaunchTimes, 0));
-        }
-        else if (rand is >= 57 and < 1000)
+        else
         {
             GreetingText = SH.FormatViewPageHomeGreetingTextCommon2(LocalSetting.Get(SettingKeys.LaunchTimes, 0));
         }
@@ -145,7 +155,15 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
     [SuppressMessage("", "SH003")]
     private async Task InitializeCalendarAsync(CancellationToken token)
     {
-        CalendarMetadataContext context = await metadataService.GetContextAsync<CalendarMetadataContext>(token).ConfigureAwait(false);
+        CalendarMetadataContext context;
+        try
+        {
+            context = await metadataService.GetContextAsync<CalendarMetadataContext>(token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
 
         // Build avatar birthday lookup
         ILookup<MonthAndDay, Avatar> avatarBirthdays = context.Avatars
@@ -202,7 +220,7 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
         // Build 7 days starting from Monday of the current week
         DayOfWeek currentDay = adjustedNow.DayOfWeek;
         int daysToMonday = ((int)currentDay - (int)DayOfWeek.Monday + 7) % 7;
-        DateTimeOffset monday = adjustedNow.Date.AddDays(-daysToMonday);
+        DateTimeOffset monday = new(adjustedNow.Date.AddDays(-daysToMonday), offset);
 
         List<CalendarDay> weekDays = new(7);
 
@@ -273,6 +291,13 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
 
     protected override void UninitializeOverride()
     {
+        CancellationTokenSource? cts = Interlocked.Exchange(ref calendarCts, null);
+        if (cts is not null)
+        {
+            cts.Cancel();
+            cts.Dispose();
+        }
+
         if (timeRefreshTimer is not null)
         {
             timeRefreshTimer.Stop();

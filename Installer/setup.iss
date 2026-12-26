@@ -242,6 +242,7 @@ var
   Path: string;
   AppPath: string;
   Target: string;
+  TargetWithSlash: string;
   Wrapped: string;
   P: Integer;
   Changed: Boolean;
@@ -252,7 +253,10 @@ begin
          'SYSTEM\CurrentControlSet\Control\Session Manager\Environment',
          'Path', Path) then
     begin
-      AppPath := ExpandConstant('{app}');
+      AppPath := RemoveBackslashUnlessRoot(ExpandConstant('{app}'));
+      if AppPath = '' then
+        exit;
+
       Target := ';' + Uppercase(AppPath) + ';';
       Wrapped := ';' + Path + ';';
       Changed := False;
@@ -263,6 +267,18 @@ begin
         Delete(Wrapped, P, Length(AppPath) + 1);
         Changed := True;
         P := Pos(Target, Uppercase(Wrapped));
+      end;
+
+      if (Length(AppPath) > 0) and (AppPath[Length(AppPath)] <> '\') then
+      begin
+        TargetWithSlash := ';' + Uppercase(AppPath) + '\;';
+        P := Pos(TargetWithSlash, Uppercase(Wrapped));
+        while P > 0 do
+        begin
+          Delete(Wrapped, P, Length(AppPath) + 2);
+          Changed := True;
+          P := Pos(TargetWithSlash, Uppercase(Wrapped));
+        end;
       end;
 
       if Changed then

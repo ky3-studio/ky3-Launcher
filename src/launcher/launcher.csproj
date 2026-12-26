@@ -116,9 +116,6 @@
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.12.0" />
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
-		<PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.12.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -144,7 +141,6 @@
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Snap.LibGit2Sharp" Version="0.31.1-preview.0.4" />
 		<PackageReference Include="Snap.ZStandard" Version="1.5.7" />
 		<PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.13" />
 		<PackageReference Include="System.Drawing.Common" Version="10.0.1" />
@@ -179,7 +175,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Analyzer Include="$(NuGetPackageRoot)microsoft.bcl.hashcode\6.0.0\lib\netstandard2.0\Microsoft.Bcl.HashCode.dll" />
+		<Analyzer Include="$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))microsoft.bcl.hashcode\6.0.0\lib\netstandard2.0\Microsoft.Bcl.HashCode.dll" />
 	</ItemGroup>
 
 	<Target Name="CopyDLL" AfterTargets="Build">
@@ -213,9 +209,6 @@
 			<_OutputDir>$(BaseOutputPath)$(Configuration)</_OutputDir>
 		</PropertyGroup>
 
-		<RemoveDir Directories="$(_OutputDir)\BuildHost-net472" Condition="Exists('$(_OutputDir)\BuildHost-net472')" />
-		<RemoveDir Directories="$(_OutputDir)\BuildHost-netcore" Condition="Exists('$(_OutputDir)\BuildHost-netcore')" />
-
 		<Exec Command="for /d %%d in (&quot;$(_OutputDir)\*-*&quot;) do ( if /i not &quot;%%~nxd&quot;==&quot;zh-CN&quot; if /i not &quot;%%~nxd&quot;==&quot;zh-Hans&quot; if /i not &quot;%%~nxd&quot;==&quot;zh-Hant&quot; if /i not &quot;%%~nxd&quot;==&quot;zh-TW&quot; if /i not &quot;%%~nxd&quot;==&quot;en-US&quot; if /i not &quot;%%~nxd&quot;==&quot;vi-VN&quot; if /i not &quot;%%~nxd&quot;==&quot;Microsoft.UI.Xaml&quot; rd /s /q &quot;%%d&quot; )" />
 	</Target>
 
@@ -229,9 +222,6 @@
 
 	<Target Name="CleanPublishOutput" AfterTargets="Publish">
 		<Delete Files="$(PublishDir)$(AssemblyName).xml" Condition="Exists('$(PublishDir)$(AssemblyName).xml')" />
-
-		<RemoveDir Directories="$(PublishDir)BuildHost-net472" Condition="Exists('$(PublishDir)BuildHost-net472')" />
-		<RemoveDir Directories="$(PublishDir)BuildHost-netcore" Condition="Exists('$(PublishDir)BuildHost-netcore')" />
 
 		<Exec Command="for /d %%d in (&quot;$(PublishDir)*-*&quot;) do ( if /i not &quot;%%~nxd&quot;==&quot;zh-CN&quot; if /i not &quot;%%~nxd&quot;==&quot;zh-Hans&quot; if /i not &quot;%%~nxd&quot;==&quot;zh-Hant&quot; if /i not &quot;%%~nxd&quot;==&quot;zh-TW&quot; if /i not &quot;%%~nxd&quot;==&quot;en-US&quot; if /i not &quot;%%~nxd&quot;==&quot;vi-VN&quot; if /i not &quot;%%~nxd&quot;==&quot;Microsoft.UI.Xaml&quot; rd /s /q &quot;%%d&quot; )" />
 	</Target>

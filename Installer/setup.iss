@@ -241,7 +241,10 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Path: string;
   AppPath: string;
+  Target: string;
+  Wrapped: string;
   P: Integer;
+  Changed: Boolean;
 begin
   if CurUninstallStep = usPostUninstall then
   begin
@@ -250,13 +253,28 @@ begin
          'Path', Path) then
     begin
       AppPath := ExpandConstant('{app}');
-      P := Pos(';' + Uppercase(AppPath), ';' + Uppercase(Path));
-      if P > 0 then
+      Target := ';' + Uppercase(AppPath) + ';';
+      Wrapped := ';' + Path + ';';
+      Changed := False;
+
+      P := Pos(Target, Uppercase(Wrapped));
+      while P > 0 do
       begin
-        Delete(Path, P, Length(AppPath) + 1);
+        Delete(Wrapped, P, Length(AppPath) + 1);
+        Changed := True;
+        P := Pos(Target, Uppercase(Wrapped));
+      end;
+
+      if Changed then
+      begin
+        if (Length(Wrapped) > 0) and (Wrapped[1] = ';') then
+          Delete(Wrapped, 1, 1);
+        if (Length(Wrapped) > 0) and (Wrapped[Length(Wrapped)] = ';') then
+          Delete(Wrapped, Length(Wrapped), 1);
+
         RegWriteExpandStringValue(HKEY_LOCAL_MACHINE,
           'SYSTEM\CurrentControlSet\Control\Session Manager\Environment',
-          'Path', Path);
+          'Path', Wrapped);
       end;
     end;
   end;

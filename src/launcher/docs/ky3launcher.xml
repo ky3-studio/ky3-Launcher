@@ -4221,10 +4221,10 @@
             <code>OS: https://sg-hk4e-api.hoyoverse.com/event/sol/resign_info?lang={languageCode}&amp;act_id={LunaSolActivityId()}&amp;{LauncherRoot.Web.Hoyolab.PlayerUidExtension.ToUidRegionQueryString(uid)}</code>
             </summary>
         </member>
-        <member name="M:Launcher.Web.Endpoint.Hoyolab.IApiEndpoints.LunaSolSign">
+        <member name="M:Launcher.Web.Endpoint.Hoyolab.IApiEndpoints.LunaSolSign(System.String)">
             <summary>
             <code>CN: https://api-takumi.mihoyo.com/event/luna/sign</code>
-            <code>OS: https://sg-hk4e-api.hoyoverse.com/event/sol/sign?lang=zh-cn</code>
+            <code>OS: https://sg-hk4e-api.hoyoverse.com/event/sol/sign?lang={languageCode}</code>
             </summary>
         </member>
         <member name="M:Launcher.Web.Endpoint.Hoyolab.IApiEndpoints.QrCodeFetch">
@@ -4908,7 +4908,7 @@
             <inheritdoc cref = "P:Launcher.Resource.Localization.SH.AppElevatedNameAndVersion"/>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.AppName">
-            <summary><para>Looks up a localized string for "AppName".</para><code>Neutral  Value: "ky3 Launcher"</code><code>en-US    Value: "ky3 Launcher"</code><code>zh-TW    Value: "ky3 Launcher"</code></summary>
+            <summary><para>Looks up a localized string for "AppName".</para><code>Neutral  Value: "ky3 Launcher"</code><code>en-US    Value: "ky3 Launcher"</code><code>vi-VN    Value: "ky3 Launcher"</code><code>zh-TW    Value: "ky3 Launcher"</code></summary>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.AppNameAndVersion">
             <summary><para>Looks up a localized string for "AppNameAndVersion".</para><code>Neutral  Value: "ky3 Launcher {0}"</code><code>en-US    Value: "ky3 Launcher {0}"</code><code>vi-VN    Value: "ky3 Launcher {0}"</code><code>zh-TW    Value: "ky3 Launcher {0}"</code></summary>
@@ -4917,10 +4917,10 @@
             <inheritdoc cref = "P:Launcher.Resource.Localization.SH.AppNameAndVersion"/>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.ContentDialogCancelCloseButtonText">
-            <summary><para>Looks up a localized string for "ContentDialogCancelCloseButtonText".</para><code>Neutral  Value: "取消"</code><code>en-US    Value: "Cancel"</code><code>zh-TW    Value: "取消"</code></summary>
+            <summary><para>Looks up a localized string for "ContentDialogCancelCloseButtonText".</para><code>Neutral  Value: "取消"</code><code>en-US    Value: "Cancel"</code><code>vi-VN    Value: "Hủy"</code><code>zh-TW    Value: "取消"</code></summary>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.ContentDialogCompletePrimaryButtonText">
-            <summary><para>Looks up a localized string for "ContentDialogCompletePrimaryButtonText".</para><code>Neutral  Value: "完成"</code><code>en-US    Value: "Finish"</code><code>zh-TW    Value: "完成"</code></summary>
+            <summary><para>Looks up a localized string for "ContentDialogCompletePrimaryButtonText".</para><code>Neutral  Value: "完成"</code><code>en-US    Value: "Finish"</code><code>vi-VN    Value: "Hoàn tất"</code><code>zh-TW    Value: "完成"</code></summary>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.ContentDialogConfirmPrimaryButtonText">
             <summary><para>Looks up a localized string for "ContentDialogConfirmPrimaryButtonText".</para><code>Neutral  Value: "确认"</code><code>en-US    Value: "Confirm"</code><code>vi-VN    Value: "Xác nhận"</code><code>zh-TW    Value: "確認"</code></summary>
@@ -4986,7 +4986,7 @@
             <summary><para>Looks up a localized string for "GuideWindowTitle".</para><code>Neutral  Value: "欢迎使用-ky3 Launcher"</code><code>en-US    Value: "Welcome to ky3 Launcher"</code><code>vi-VN    Value: "Chào mừng sử dụng-ky3 Launcher"</code><code>zh-TW    Value: "歡迎使用-ky3 Launcher"</code></summary>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.GuideWindowTitleAllCultures">
-            <summary><para>Looks up a localized string for "GuideWindowTitleAllCultures".</para><code>Neutral  Value: "欢迎使用-ky3 Launcher+Welcome to ky3 Launcher+歡迎使用-ky3 Launcher+Chào mừng sử dụng-ky3 Launcher"</code><code>vi-VN    Value: "Chào mừng sử dụng-ky3 Launcher+Welcome to ky3 Launcher+歡迎使用-ky3 Launcher"</code></summary>
+            <summary><para>Looks up a localized string for "GuideWindowTitleAllCultures".</para><code>Neutral  Value: "欢迎使用-ky3 Launcher+Welcome to ky3 Launcher+歡迎使用-ky3 Launcher+Chào mừng sử dụng-ky3 Launcher"</code></summary>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.MetadataSpecialNameMetaAvatarSexProInfoPronounBoyGirlD">
             <summary><para>Looks up a localized string for "MetadataSpecialNameMetaAvatarSexProInfoPronounBoyGirlD".</para><code>Neutral  Value: "&lt;color=#1E90FF&gt;王子&lt;/color&gt;/&lt;color=#FFB6C1&gt;公主&lt;/color&gt;"</code><code>en-US    Value: "&lt;color=#1E90FF&gt;Prince&lt;/color&gt;/&lt;color=#FFB6C1&gt;Princess&lt;/color&gt;"</code><code>vi-VN    Value: "&lt;color=#1E90FF&gt;Hoàng Tử&lt;/color&gt;/&lt;color=#FFB6C1&gt;Công Chúa&lt;/color&gt;"</code><code>zh-TW    Value: "&lt;color=#1E90FF&gt;王子&lt;/color&gt;/&lt;color=#FFB6C1&gt;公主&lt;/color&gt;"</code></summary>
@@ -6242,6 +6242,9 @@
         <member name="P:Launcher.Resource.Localization.SH.ViewDialogCleanResourceTitle">
             <summary><para>Looks up a localized string for "ViewDialogCleanResourceTitle".</para><code>Neutral  Value: "清理转换资源"</code><code>en-US    Value: "Clean up conversion resources"</code><code>vi-VN    Value: "Dọn dẹp tài nguyên chuyển đổi"</code><code>zh-TW    Value: "清理轉換資源"</code></summary>
         </member>
+        <member name="P:Launcher.Resource.Localization.SH.ViewDialogCultivateLevelAscended">
+            <summary><para>Looks up a localized string for "ViewDialogCultivateLevelAscended".</para><code>Neutral  Value: "已突破"</code><code>en-US    Value: "Ascended"</code><code>vi-VN    Value: "Đã đột phá"</code><code>zh-TW    Value: "已突破"</code></summary>
+        </member>
         <member name="P:Launcher.Resource.Localization.SH.ViewDialogCultivateLevelTitle">
             <summary><para>Looks up a localized string for "ViewDialogCultivateLevelTitle".</para><code>Neutral  Value: "添加或更新到当前养成计划"</code><code>en-US    Value: "Add or update to current development plan"</code><code>vi-VN    Value: "Thêm hoặc cập nhật vào kế hoạch bồi dưỡng hiện tại"</code><code>zh-TW    Value: "新增或更新到當前養成計劃"</code></summary>
         </member>
@@ -7064,6 +7067,9 @@
         <member name="P:Launcher.Resource.Localization.SH.ViewInfoBarToggleTitle">
             <summary><para>Looks up a localized string for "ViewInfoBarToggleTitle".</para><code>Neutral  Value: "有新的通知"</code><code>en-US    Value: "There are new notifications"</code><code>vi-VN    Value: "Có thông báo mới"</code><code>zh-TW    Value: "有新的通知"</code></summary>
         </member>
+        <member name="P:Launcher.Resource.Localization.SH.ViewInventoryBackToList">
+            <summary><para>Looks up a localized string for "ViewInventoryBackToList".</para><code>Neutral  Value: "返回列表"</code><code>en-US    Value: "Back to list"</code><code>vi-VN    Value: "Quay lại danh sách"</code><code>zh-TW    Value: "返回列表"</code></summary>
+        </member>
         <member name="P:Launcher.Resource.Localization.SH.ViewInventoryCaptureDescription">
             <summary><para>Looks up a localized string for "ViewInventoryCaptureDescription".</para><code>Neutral  Value: "自动启动游戏并加载 DLL 插件获取背包武器数据"</code><code>en-US    Value: "Automatically start the game and load the DLL plug-in to obtain backpack weapon data"</code><code>vi-VN    Value: "Tự động chạy game và nạp plugin DLL để lấy dữ liệu vũ khí trong ba lô"</code><code>zh-TW    Value: "自動啟動遊戲並載入 DLL 外掛獲取揹包武器資料"</code></summary>
         </member>
@@ -7075,6 +7081,15 @@
         </member>
         <member name="P:Launcher.Resource.Localization.SH.ViewInventoryRefreshButton">
             <summary><para>Looks up a localized string for "ViewInventoryRefreshButton".</para><code>Neutral  Value: "刷新"</code><code>en-US    Value: "refresh"</code><code>vi-VN    Value: "Làm mới"</code><code>zh-TW    Value: "重新整理"</code></summary>
+        </member>
+        <member name="P:Launcher.Resource.Localization.SH.ViewInventoryStar3">
+            <summary><para>Looks up a localized string for "ViewInventoryStar3".</para><code>Neutral  Value: "三星"</code><code>en-US    Value: "3-Star"</code><code>vi-VN    Value: "3 Sao"</code><code>zh-TW    Value: "三星"</code></summary>
+        </member>
+        <member name="P:Launcher.Resource.Localization.SH.ViewInventoryStar4">
+            <summary><para>Looks up a localized string for "ViewInventoryStar4".</para><code>Neutral  Value: "四星"</code><code>en-US    Value: "4-Star"</code><code>vi-VN    Value: "4 Sao"</code><code>zh-TW    Value: "四星"</code></summary>
+        </member>
+        <member name="P:Launcher.Resource.Localization.SH.ViewInventoryStar5">
+            <summary><para>Looks up a localized string for "ViewInventoryStar5".</para><code>Neutral  Value: "五星"</code><code>en-US    Value: "5-Star"</code><code>vi-VN    Value: "5 Sao"</code><code>zh-TW    Value: "五星"</code></summary>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.ViewInventoryStatusDone">
             <summary><para>Looks up a localized string for "ViewInventoryStatusDone".</para><code>Neutral  Value: "解析完成: {0} 把武器，{1} 种"</code><code>en-US    Value: "Parsing completed: {0} weapons, {1} types"</code><code>vi-VN    Value: "Phân tích hoàn tất: {0} vũ khí, {1} loại"</code><code>zh-TW    Value: "解析完成: {0} 把武器，{1} 種"</code></summary>
@@ -7114,6 +7129,9 @@
         </member>
         <member name="P:Launcher.Resource.Localization.SH.ViewInventoryTypeCount">
             <summary><para>Looks up a localized string for "ViewInventoryTypeCount".</para><code>Neutral  Value: "武器种类:"</code><code>en-US    Value: "Weapon type:"</code><code>vi-VN    Value: "Loại vũ khí:"</code><code>zh-TW    Value: "武器種類:"</code></summary>
+        </member>
+        <member name="P:Launcher.Resource.Localization.SH.ViewInventoryWeaponDescription">
+            <summary><para>Looks up a localized string for "ViewInventoryWeaponDescription".</para><code>Neutral  Value: "武器描述"</code><code>en-US    Value: "Weapon description"</code><code>vi-VN    Value: "Mô tả vũ khí"</code><code>zh-TW    Value: "武器描述"</code></summary>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.ViewInventoryWeaponLevel">
             <summary><para>Looks up a localized string for "ViewInventoryWeaponLevel".</para><code>Neutral  Value: "等级"</code><code>en-US    Value: "grade"</code><code>vi-VN    Value: "Cấp"</code><code>zh-TW    Value: "等級"</code></summary>
@@ -8929,6 +8947,9 @@
         <member name="P:Launcher.Resource.Localization.SH.ViewPageWikiArchonQuestAutoSuggestBoxPlaceHolder">
             <summary><para>Looks up a localized string for "ViewPageWikiArchonQuestAutoSuggestBoxPlaceHolder".</para><code>Neutral  Value: "筛选任务"</code><code>en-US    Value: "Filter tasks"</code><code>vi-VN    Value: "Lọc Nhiệm Vụ"</code><code>zh-TW    Value: "篩選任務"</code></summary>
         </member>
+        <member name="P:Launcher.Resource.Localization.SH.ViewPageWikiArchonQuestStoryList">
+            <summary><para>Looks up a localized string for "ViewPageWikiArchonQuestStoryList".</para><code>Neutral  Value: "任务列表"</code><code>en-US    Value: "Quest List"</code><code>vi-VN    Value: "Danh sách nhiệm vụ"</code><code>zh-TW    Value: "任務列表"</code></summary>
+        </member>
         <member name="P:Launcher.Resource.Localization.SH.ViewPeriodHeader">
             <summary><para>Looks up a localized string for "ViewPeriodHeader".</para><code>Neutral  Value: "周期"</code><code>en-US    Value: "cycle"</code><code>vi-VN    Value: "Kỳ"</code><code>zh-TW    Value: "週期"</code></summary>
         </member>
@@ -9153,6 +9174,12 @@
         </member>
         <member name="P:Launcher.Resource.Localization.SH.ViewWishCountdownHeader">
             <summary><para>Looks up a localized string for "ViewWishCountdownHeader".</para><code>Neutral  Value: "UP 计时"</code><code>en-US    Value: "UP Pity"</code><code>vi-VN    Value: "Đếm ngược UP"</code><code>zh-TW    Value: "UP 計時"</code></summary>
+        </member>
+        <member name="P:Launcher.Resource.Localization.SH.WebAnnouncementTimeDays">
+            <summary><para>Looks up a localized string for "WebAnnouncementTimeDays".</para><code>Neutral  Value: "{0}天 {1}"</code><code>en-US    Value: "{0}d {1}"</code><code>vi-VN    Value: "{0} ngày {1}"</code><code>zh-TW    Value: "{0}天 {1}"</code></summary>
+        </member>
+        <member name="M:Launcher.Resource.Localization.SH.FormatWebAnnouncementTimeDays(System.Object,System.Object)">
+            <inheritdoc cref = "P:Launcher.Resource.Localization.SH.WebAnnouncementTimeDays"/>
         </member>
         <member name="P:Launcher.Resource.Localization.SH.WebAnnouncementTimeEnded">
             <summary><para>Looks up a localized string for "WebAnnouncementTimeEnded".</para><code>Neutral  Value: "已结束"</code><code>en-US    Value: "ended"</code><code>vi-VN    Value: "Đã Kết Thúc"</code><code>zh-TW    Value: "已結束"</code></summary>
@@ -9428,16 +9455,16 @@
             <summary><para>Looks up a localized string for "AppElevatedNameAndVersion".</para><code>Neutral  Value: "ky3 Launcher {0} [管理员]"</code><code>en-US    Value: "ky3 Launcher {0} [admin]"</code><code>vi-VN    Value: "ky3 Launcher {0} [Quản Trị Viên]"</code><code>zh-TW    Value: "ky3 Launcher {0} [管理員]"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.AppName">
-            <summary><para>Looks up a localized string for "AppName".</para><code>Neutral  Value: "ky3 Launcher"</code><code>en-US    Value: "ky3 Launcher"</code><code>zh-TW    Value: "ky3 Launcher"</code></summary>
+            <summary><para>Looks up a localized string for "AppName".</para><code>Neutral  Value: "ky3 Launcher"</code><code>en-US    Value: "ky3 Launcher"</code><code>vi-VN    Value: "ky3 Launcher"</code><code>zh-TW    Value: "ky3 Launcher"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.AppNameAndVersion">
             <summary><para>Looks up a localized string for "AppNameAndVersion".</para><code>Neutral  Value: "ky3 Launcher {0}"</code><code>en-US    Value: "ky3 Launcher {0}"</code><code>vi-VN    Value: "ky3 Launcher {0}"</code><code>zh-TW    Value: "ky3 Launcher {0}"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.ContentDialogCancelCloseButtonText">
-            <summary><para>Looks up a localized string for "ContentDialogCancelCloseButtonText".</para><code>Neutral  Value: "取消"</code><code>en-US    Value: "Cancel"</code><code>zh-TW    Value: "取消"</code></summary>
+            <summary><para>Looks up a localized string for "ContentDialogCancelCloseButtonText".</para><code>Neutral  Value: "取消"</code><code>en-US    Value: "Cancel"</code><code>vi-VN    Value: "Hủy"</code><code>zh-TW    Value: "取消"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.ContentDialogCompletePrimaryButtonText">
-            <summary><para>Looks up a localized string for "ContentDialogCompletePrimaryButtonText".</para><code>Neutral  Value: "完成"</code><code>en-US    Value: "Finish"</code><code>zh-TW    Value: "完成"</code></summary>
+            <summary><para>Looks up a localized string for "ContentDialogCompletePrimaryButtonText".</para><code>Neutral  Value: "完成"</code><code>en-US    Value: "Finish"</code><code>vi-VN    Value: "Hoàn tất"</code><code>zh-TW    Value: "完成"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.ContentDialogConfirmPrimaryButtonText">
             <summary><para>Looks up a localized string for "ContentDialogConfirmPrimaryButtonText".</para><code>Neutral  Value: "确认"</code><code>en-US    Value: "Confirm"</code><code>vi-VN    Value: "Xác nhận"</code><code>zh-TW    Value: "確認"</code></summary>
@@ -9500,7 +9527,7 @@
             <summary><para>Looks up a localized string for "GuideWindowTitle".</para><code>Neutral  Value: "欢迎使用-ky3 Launcher"</code><code>en-US    Value: "Welcome to ky3 Launcher"</code><code>vi-VN    Value: "Chào mừng sử dụng-ky3 Launcher"</code><code>zh-TW    Value: "歡迎使用-ky3 Launcher"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.GuideWindowTitleAllCultures">
-            <summary><para>Looks up a localized string for "GuideWindowTitleAllCultures".</para><code>Neutral  Value: "欢迎使用-ky3 Launcher+Welcome to ky3 Launcher+歡迎使用-ky3 Launcher+Chào mừng sử dụng-ky3 Launcher"</code><code>vi-VN    Value: "Chào mừng sử dụng-ky3 Launcher+Welcome to ky3 Launcher+歡迎使用-ky3 Launcher"</code></summary>
+            <summary><para>Looks up a localized string for "GuideWindowTitleAllCultures".</para><code>Neutral  Value: "欢迎使用-ky3 Launcher+Welcome to ky3 Launcher+歡迎使用-ky3 Launcher+Chào mừng sử dụng-ky3 Launcher"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.MetadataSpecialNameMetaAvatarSexProInfoPronounBoyGirlD">
             <summary><para>Looks up a localized string for "MetadataSpecialNameMetaAvatarSexProInfoPronounBoyGirlD".</para><code>Neutral  Value: "&lt;color=#1E90FF&gt;王子&lt;/color&gt;/&lt;color=#FFB6C1&gt;公主&lt;/color&gt;"</code><code>en-US    Value: "&lt;color=#1E90FF&gt;Prince&lt;/color&gt;/&lt;color=#FFB6C1&gt;Princess&lt;/color&gt;"</code><code>vi-VN    Value: "&lt;color=#1E90FF&gt;Hoàng Tử&lt;/color&gt;/&lt;color=#FFB6C1&gt;Công Chúa&lt;/color&gt;"</code><code>zh-TW    Value: "&lt;color=#1E90FF&gt;王子&lt;/color&gt;/&lt;color=#FFB6C1&gt;公主&lt;/color&gt;"</code></summary>
@@ -10639,6 +10666,9 @@
         <member name="F:Launcher.Resource.Localization.SHName.ViewDialogCleanResourceTitle">
             <summary><para>Looks up a localized string for "ViewDialogCleanResourceTitle".</para><code>Neutral  Value: "清理转换资源"</code><code>en-US    Value: "Clean up conversion resources"</code><code>vi-VN    Value: "Dọn dẹp tài nguyên chuyển đổi"</code><code>zh-TW    Value: "清理轉換資源"</code></summary>
         </member>
+        <member name="F:Launcher.Resource.Localization.SHName.ViewDialogCultivateLevelAscended">
+            <summary><para>Looks up a localized string for "ViewDialogCultivateLevelAscended".</para><code>Neutral  Value: "已突破"</code><code>en-US    Value: "Ascended"</code><code>vi-VN    Value: "Đã đột phá"</code><code>zh-TW    Value: "已突破"</code></summary>
+        </member>
         <member name="F:Launcher.Resource.Localization.SHName.ViewDialogCultivateLevelTitle">
             <summary><para>Looks up a localized string for "ViewDialogCultivateLevelTitle".</para><code>Neutral  Value: "添加或更新到当前养成计划"</code><code>en-US    Value: "Add or update to current development plan"</code><code>vi-VN    Value: "Thêm hoặc cập nhật vào kế hoạch bồi dưỡng hiện tại"</code><code>zh-TW    Value: "新增或更新到當前養成計劃"</code></summary>
         </member>
@@ -11452,6 +11482,9 @@
         <member name="F:Launcher.Resource.Localization.SHName.ViewInfoBarToggleTitle">
             <summary><para>Looks up a localized string for "ViewInfoBarToggleTitle".</para><code>Neutral  Value: "有新的通知"</code><code>en-US    Value: "There are new notifications"</code><code>vi-VN    Value: "Có thông báo mới"</code><code>zh-TW    Value: "有新的通知"</code></summary>
         </member>
+        <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryBackToList">
+            <summary><para>Looks up a localized string for "ViewInventoryBackToList".</para><code>Neutral  Value: "返回列表"</code><code>en-US    Value: "Back to list"</code><code>vi-VN    Value: "Quay lại danh sách"</code><code>zh-TW    Value: "返回列表"</code></summary>
+        </member>
         <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryCaptureDescription">
             <summary><para>Looks up a localized string for "ViewInventoryCaptureDescription".</para><code>Neutral  Value: "自动启动游戏并加载 DLL 插件获取背包武器数据"</code><code>en-US    Value: "Automatically start the game and load the DLL plug-in to obtain backpack weapon data"</code><code>vi-VN    Value: "Tự động chạy game và nạp plugin DLL để lấy dữ liệu vũ khí trong ba lô"</code><code>zh-TW    Value: "自動啟動遊戲並載入 DLL 外掛獲取揹包武器資料"</code></summary>
         </member>
@@ -11463,6 +11496,15 @@
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryRefreshButton">
             <summary><para>Looks up a localized string for "ViewInventoryRefreshButton".</para><code>Neutral  Value: "刷新"</code><code>en-US    Value: "refresh"</code><code>vi-VN    Value: "Làm mới"</code><code>zh-TW    Value: "重新整理"</code></summary>
+        </member>
+        <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryStar3">
+            <summary><para>Looks up a localized string for "ViewInventoryStar3".</para><code>Neutral  Value: "三星"</code><code>en-US    Value: "3-Star"</code><code>vi-VN    Value: "3 Sao"</code><code>zh-TW    Value: "三星"</code></summary>
+        </member>
+        <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryStar4">
+            <summary><para>Looks up a localized string for "ViewInventoryStar4".</para><code>Neutral  Value: "四星"</code><code>en-US    Value: "4-Star"</code><code>vi-VN    Value: "4 Sao"</code><code>zh-TW    Value: "四星"</code></summary>
+        </member>
+        <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryStar5">
+            <summary><para>Looks up a localized string for "ViewInventoryStar5".</para><code>Neutral  Value: "五星"</code><code>en-US    Value: "5-Star"</code><code>vi-VN    Value: "5 Sao"</code><code>zh-TW    Value: "五星"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryStatusDone">
             <summary><para>Looks up a localized string for "ViewInventoryStatusDone".</para><code>Neutral  Value: "解析完成: {0} 把武器，{1} 种"</code><code>en-US    Value: "Parsing completed: {0} weapons, {1} types"</code><code>vi-VN    Value: "Phân tích hoàn tất: {0} vũ khí, {1} loại"</code><code>zh-TW    Value: "解析完成: {0} 把武器，{1} 種"</code></summary>
@@ -11499,6 +11541,9 @@
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryTypeCount">
             <summary><para>Looks up a localized string for "ViewInventoryTypeCount".</para><code>Neutral  Value: "武器种类:"</code><code>en-US    Value: "Weapon type:"</code><code>vi-VN    Value: "Loại vũ khí:"</code><code>zh-TW    Value: "武器種類:"</code></summary>
+        </member>
+        <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryWeaponDescription">
+            <summary><para>Looks up a localized string for "ViewInventoryWeaponDescription".</para><code>Neutral  Value: "武器描述"</code><code>en-US    Value: "Weapon description"</code><code>vi-VN    Value: "Mô tả vũ khí"</code><code>zh-TW    Value: "武器描述"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.ViewInventoryWeaponLevel">
             <summary><para>Looks up a localized string for "ViewInventoryWeaponLevel".</para><code>Neutral  Value: "等级"</code><code>en-US    Value: "grade"</code><code>vi-VN    Value: "Cấp"</code><code>zh-TW    Value: "等級"</code></summary>
@@ -13161,6 +13206,9 @@
         <member name="F:Launcher.Resource.Localization.SHName.ViewPageWikiArchonQuestAutoSuggestBoxPlaceHolder">
             <summary><para>Looks up a localized string for "ViewPageWikiArchonQuestAutoSuggestBoxPlaceHolder".</para><code>Neutral  Value: "筛选任务"</code><code>en-US    Value: "Filter tasks"</code><code>vi-VN    Value: "Lọc Nhiệm Vụ"</code><code>zh-TW    Value: "篩選任務"</code></summary>
         </member>
+        <member name="F:Launcher.Resource.Localization.SHName.ViewPageWikiArchonQuestStoryList">
+            <summary><para>Looks up a localized string for "ViewPageWikiArchonQuestStoryList".</para><code>Neutral  Value: "任务列表"</code><code>en-US    Value: "Quest List"</code><code>vi-VN    Value: "Danh sách nhiệm vụ"</code><code>zh-TW    Value: "任務列表"</code></summary>
+        </member>
         <member name="F:Launcher.Resource.Localization.SHName.ViewPeriodHeader">
             <summary><para>Looks up a localized string for "ViewPeriodHeader".</para><code>Neutral  Value: "周期"</code><code>en-US    Value: "cycle"</code><code>vi-VN    Value: "Kỳ"</code><code>zh-TW    Value: "週期"</code></summary>
         </member>
@@ -13382,6 +13430,9 @@
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.ViewWishCountdownHeader">
             <summary><para>Looks up a localized string for "ViewWishCountdownHeader".</para><code>Neutral  Value: "UP 计时"</code><code>en-US    Value: "UP Pity"</code><code>vi-VN    Value: "Đếm ngược UP"</code><code>zh-TW    Value: "UP 計時"</code></summary>
+        </member>
+        <member name="F:Launcher.Resource.Localization.SHName.WebAnnouncementTimeDays">
+            <summary><para>Looks up a localized string for "WebAnnouncementTimeDays".</para><code>Neutral  Value: "{0}天 {1}"</code><code>en-US    Value: "{0}d {1}"</code><code>vi-VN    Value: "{0} ngày {1}"</code><code>zh-TW    Value: "{0}天 {1}"</code></summary>
         </member>
         <member name="F:Launcher.Resource.Localization.SHName.WebAnnouncementTimeEnded">
             <summary><para>Looks up a localized string for "WebAnnouncementTimeEnded".</para><code>Neutral  Value: "已结束"</code><code>en-US    Value: "ended"</code><code>vi-VN    Value: "Đã Kết Thúc"</code><code>zh-TW    Value: "已結束"</code></summary>

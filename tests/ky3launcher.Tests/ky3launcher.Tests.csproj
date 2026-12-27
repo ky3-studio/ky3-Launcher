@@ -13,6 +13,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Using Include="System.Text.Json.Serialization" />
+    <Using Include="System.Text.Json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="10.0.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
@@ -67,6 +72,34 @@
     <Compile Include="..\..\src\launcher\Core\Collection\Generic\ImmutableArrayEnumeratorNoThrow.cs" Link="LinkedSources\ImmutableArrayEnumeratorNoThrow.cs" />
     <Compile Include="..\..\src\launcher\Core\Collection\Generic\TwoEnumerableEnumerator.cs" Link="LinkedSources\TwoEnumerableEnumerator.cs" />
     <Compile Include="..\..\src\launcher\Core\Collection\Generic\DelegatingPropertyComparer.cs" Link="LinkedSources\DelegatingPropertyComparer.cs" />
+    <Compile Include="..\..\src\launcher\Service\GachaLog\UIGF\UIGFModel.cs" Link="LinkedSources\UIGFModel.cs" />
+    <Compile Include="..\..\src\launcher\Service\GachaLog\QueryProvider\GachaLogQuery.cs" Link="LinkedSources\GachaLogQuery.cs" />
+    <Compile Include="..\..\src\launcher\Core\Text\Json\Converter\SimpleDateTimeConverter.cs" Link="LinkedSources\SimpleDateTimeConverter.cs" />
+    <Compile Include="..\..\src\launcher\Core\Text\Json\Converter\UnsafeEnumConverter.cs" Link="LinkedSources\UnsafeEnumConverter.cs" />
+    <Compile Include="..\..\src\launcher\Core\Text\Json\Annotation\JsonEnumHandling.cs" Link="LinkedSources\JsonEnumHandling.cs" />
+    <Compile Include="..\..\src\launcher\Core\Text\Json\Annotation\JsonEnumHandlingAttribute.cs" Link="LinkedSources\JsonEnumHandlingAttribute.cs" />
+    <Compile Include="..\..\src\launcher\Service\Game\Package\Advanced\GamePackageOperationReport.cs" Link="LinkedSources\GamePackageOperationReport.cs" />
+    <Compile Include="..\..\src\launcher\Service\Game\Package\Advanced\GamePackageOperationKind.cs" Link="LinkedSources\GamePackageOperationKind.cs" />
+    <Compile Include="..\..\src\launcher\Service\Game\Package\Advanced\GamePackageOperationReportKind.cs" Link="LinkedSources\GamePackageOperationReportKind.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IHttpContentBuilder.cs" Link="LinkedSources\IHttpContentBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IHttpContentDeserializer.cs" Link="LinkedSources\IHttpContentDeserializer.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IHttpContentSerializer.cs" Link="LinkedSources\IHttpContentSerializer.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\HttpContentSerializer.cs" Link="LinkedSources\HttpContentSerializer.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\HttpContentSerializationException.cs" Link="LinkedSources\HttpContentSerializationException.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\NoContent.cs" Link="LinkedSources\NoContent.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IHttpContentHeadersBuilder.cs" Link="LinkedSources\IHttpContentHeadersBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IHttpHeadersBuilder.cs" Link="LinkedSources\IHttpHeadersBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IHttpMethodBuilder.cs" Link="LinkedSources\IHttpMethodBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IHttpProtocolVersionBuilder.cs" Link="LinkedSources\IHttpProtocolVersionBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IHttpRequestMessageBuilder.cs" Link="LinkedSources\IHttpRequestMessageBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IHttpRequestOptionsBuilder.cs" Link="LinkedSources\IHttpRequestOptionsBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\Abstraction\IRequestUriBuilder.cs" Link="LinkedSources\IRequestUriBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Core\Abstraction\IBuilder.cs" Link="LinkedSources\IBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Core\Abstraction\BuilderExtension.cs" Link="LinkedSources\BuilderExtension.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\HttpRequestMessageBuilder.cs" Link="LinkedSources\HttpRequestMessageBuilder.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\HttpMethodBuilderExtension.cs" Link="LinkedSources\HttpMethodBuilderExtension.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\RequestUriBuilderExtension.cs" Link="LinkedSources\RequestUriBuilderExtension.cs" />
+    <Compile Include="..\..\src\launcher\Web\Request\Builder\HttpHeadersBuilderExtension.cs" Link="LinkedSources\HttpHeadersBuilderExtension.cs" />
   </ItemGroup>
 
 </Project>

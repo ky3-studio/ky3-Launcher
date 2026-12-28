@@ -212,10 +212,13 @@
 
     <Grid>
         <Border Background="{ThemeResource PageOverlayMaskColorBrush}"/>
-        <ScrollViewer Padding="0" Style="{StaticResource DefaultScrollViewerStyle}">
-            <StackPanel Padding="16" Spacing="16">
+        <Grid Padding="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-                <StackPanel Spacing="12" Visibility="{Binding Announcement, Converter={StaticResource EmptyObjectToVisibilityRevertConverter}}">
+                <StackPanel Grid.Row="0" Spacing="12" Visibility="{Binding Announcement, Converter={StaticResource EmptyObjectToVisibilityRevertConverter}}">
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <clw:Shimmer
                             Width="72"
@@ -296,6 +299,7 @@
 
                 <Pivot
                     x:Name="GameAnnouncementPivot"
+                    Grid.Row="1"
                     Margin="-16"
                     x:Load="False"
                     SelectedIndex="{Binding AnnouncementPivotSelectedIndex}"
@@ -306,21 +310,27 @@
                         Content="{Binding Announcement}"
                         ContentTemplate="{StaticResource AnnouncementPicPivotItemContentTemplate}"
                         Header="{Binding Announcement.PicTypeName}"
+                        Style="{ThemeResource ScrollingPivotItemStyle}"
                         Visibility="{Binding Announcement.PicAnnouncements.IsEmpty, Converter={StaticResource BoolToVisibilityRevertConverter}}"/>
                     <PivotItem
                         Content="{Binding Announcement.List[1]}"
                         ContentTemplate="{StaticResource AnnouncementPivotItemContentTemplate}"
-                        Header="{Binding Announcement.TypeList[1].MI18NName}"/>
+                        Header="{Binding Announcement.TypeList[1].MI18NName}"
+                        Style="{ThemeResource ScrollingPivotItemStyle}"/>
                     <PivotItem
                         Content="{Binding Announcement.List[0]}"
                         ContentTemplate="{StaticResource AnnouncementPivotItemContentTemplate}"
-                        Header="{Binding Announcement.TypeList[0].MI18NName}"/>
+                        Header="{Binding Announcement.TypeList[0].MI18NName}"
+                        Style="{ThemeResource ScrollingPivotItemStyle}"/>
                     <PivotItem
                         Content="{Binding Announcement.List[2]}"
                         ContentTemplate="{StaticResource AnnouncementPivotItemContentTemplate}"
-                        Header="{Binding Announcement.TypeList[2].MI18NName}"/>
+                        Header="{Binding Announcement.TypeList[2].MI18NName}"
+                        Style="{ThemeResource ScrollingPivotItemStyle}"/>
                 <!--  材料日历 -->
-                <PivotItem Header="{shuxm:ResourceString Name=ViewPageHomeMaterialCalendarHeader}">
+                <PivotItem
+                    Header="{shuxm:ResourceString Name=ViewPageHomeMaterialCalendarHeader}"
+                    Style="{ThemeResource ScrollingPivotItemStyle}">
                         <StackPanel Margin="16" Spacing="16">
                     <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}" Visibility="{Binding WeekDays, Converter={StaticResource EmptyObjectToVisibilityRevertConverter}}">
                         <Border Padding="12" Style="{ThemeResource AcrylicBorderCardStyle}">
@@ -486,7 +496,6 @@
                         </StackPanel>
                 </PivotItem>
                 </Pivot>
-            </StackPanel>
-        </ScrollViewer>
+        </Grid>
     </Grid>
 </shuxc:ScopedPage>

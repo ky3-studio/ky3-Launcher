@@ -23,6 +23,13 @@ internal sealed class YaeNamedPipeServer : IAsyncDisposable
 {
     private const string PipeName = "YaeAchievementPipe";
 
+    // Keep this minimal: the dll exits only after every advertised prop has been pushed back.
+    private static readonly InterestedPropType[] InterestedProps =
+    [
+        InterestedPropType.PlayerSCoin,
+        InterestedPropType.PlayerWaitSubSCoin,
+    ];
+
     private readonly CancellationTokenSource disposeCts = new();
     private readonly AsyncLock disposeLock = new();
 
@@ -126,12 +133,50 @@ internal sealed class YaeNamedPipeServer : IAsyncDisposable
                     return default;
                 }
 
-            case YaeCommandKind.ResponseAchievement or YaeCommandKind.ResponsePlayerStore:
+            case YaeCommandKind.LoadTasksPacket:
                 {
+                    writer.Write(config.AchievementCmdId);
+                    writer.Write(config.StoreCmdId);
+                    writer.Write(uint.MaxValue);
+                    writer.Flush();
+                    return default;
+                }
+
+            case YaeCommandKind.LoadTasksPlayerProp:
+                {
+                    foreach (InterestedPropType prop in InterestedProps)
+                    {
+                        writer.Write((uint)prop);
+                    }
+
+                    writer.Write(uint.MaxValue);
+                    writer.Flush();
+                    return default;
+                }
+
+            case YaeCommandKind.PushPacketData:
+                {
+                    ushort cmdId = reader.ReadUInt16();
                     int contentLength = reader.ReadInt32();
                     IMemoryOwner<byte> owner = MemoryPool<byte>.Shared.RentExactly(contentLength);
                     reader.ReadExactly(owner.Memory.Span);
-                    return new(kind, owner, contentLength);
+                    writer.Write(true);
+                    writer.Flush();
+
+                    YaeCommandKind mapped = cmdId switch
+                    {
+                        _ when cmdId == config.AchievementCmdId => YaeCommandKind.ResponseAchievement,
+                        _ when cmdId == config.StoreCmdId => YaeCommandKind.ResponsePlayerStore,
+                        _ => YaeCommandKind.None,
+                    };
+
+                    if (mapped is YaeCommandKind.None)
+                    {
+                        owner.Dispose();
+                        return default;
+                    }
+
+                    return new(mapped, owner, contentLength);
                 }
 
             case YaeCommandKind.ResponsePlayerProp:
@@ -139,6 +184,8 @@ internal sealed class YaeNamedPipeServer : IAsyncDisposable
                     int contentLength = sizeof(YaePropertyTypeValue);
                     IMemoryOwner<byte> owner = MemoryPool<byte>.Shared.RentExactly(contentLength);
                     reader.ReadExactly(owner.Memory.Span);
+                    writer.Write(true);
+                    writer.Flush();
                     return new(kind, owner, contentLength);
                 }
 

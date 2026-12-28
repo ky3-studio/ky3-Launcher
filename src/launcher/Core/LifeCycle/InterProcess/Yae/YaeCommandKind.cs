@@ -12,9 +12,14 @@ namespace Launcher.Core.LifeCycle.InterProcess.Yae;
 internal enum YaeCommandKind : byte
 {
     None = 0,
+
+    // Not a wire value since 5.6.1, both packet kinds arrive as PushPacketData.
     ResponseAchievement = 1,
     ResponsePlayerStore = 2,
     ResponsePlayerProp = 3,
+    PushPacketData = 4,
+    LoadTasksPacket = 0xFA,
+    LoadTasksPlayerProp = 0xFB,
     RequestCmdId = 252,
     RequestRva = 253,
     RequestResumeThread = 254,

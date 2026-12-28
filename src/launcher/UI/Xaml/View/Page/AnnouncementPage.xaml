@@ -215,168 +215,6 @@
         <ScrollViewer Padding="0" Style="{StaticResource DefaultScrollViewerStyle}">
             <StackPanel Padding="16" Spacing="16">
 
-                <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}" Visibility="{Binding WeekDays, Converter={StaticResource EmptyObjectToVisibilityRevertConverter}}">
-                    <Border Padding="12" Style="{ThemeResource AcrylicBorderCardStyle}">
-                        <StackPanel Spacing="6">
-                            <clw:Shimmer Height="48" CornerRadius="{ThemeResource ControlCornerRadius}"/>
-                            <Grid ColumnSpacing="8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition/>
-                                </Grid.ColumnDefinitions>
-                                <clw:Shimmer
-                                    Grid.Column="0"
-                                    Height="52"
-                                    CornerRadius="{ThemeResource ControlCornerRadius}"/>
-                                <clw:Shimmer
-                                    Grid.Column="1"
-                                    Height="52"
-                                    CornerRadius="{ThemeResource ControlCornerRadius}"/>
-                                <clw:Shimmer
-                                    Grid.Column="2"
-                                    Height="52"
-                                    CornerRadius="{ThemeResource ControlCornerRadius}"/>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
-                </Border>
-
-                <!--  Calendar  -->
-                <Border
-                    cw:Effects.Shadow="{ThemeResource CompatCardShadow}"
-                    Visibility="{Binding WeekDays, Converter={StaticResource EmptyObjectToVisibilityConverter}}">
-                    <Border Padding="12" Style="{ThemeResource AcrylicBorderCardStyle}">
-                        <Grid RowSpacing="6">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition/>
-                            </Grid.RowDefinitions>
-
-                            <cww:Segmented
-                                Grid.Row="0"
-                                Height="48"
-                                HorizontalAlignment="Stretch"
-                                ItemsSource="{Binding WeekDays}"
-                                Style="{ThemeResource DefaultSegmentedStyle}">
-                                <cww:Segmented.ItemTemplate>
-                                    <DataTemplate x:DataType="shvc:CalendarDay">
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock
-                                                Grid.Row="0"
-                                                HorizontalAlignment="Center"
-                                                Text="{Binding DayInMonth}"/>
-                                            <TextBlock
-                                                Grid.Row="1"
-                                                HorizontalAlignment="Center"
-                                                Opacity="0.7"
-                                                Style="{StaticResource CaptionTextBlockStyle}"
-                                                Text="{Binding DayName}"/>
-                                        </Grid>
-                                    </DataTemplate>
-                                </cww:Segmented.ItemTemplate>
-                            </cww:Segmented>
-
-                            <Grid
-                                Grid.Row="1"
-                                DataContext="{Binding WeekDays.CurrentItem, FallbackValue={x:Null}}"
-                                RowSpacing="6">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition/>
-                                </Grid.RowDefinitions>
-
-                                <!--  Birthday avatars  -->
-                                <ItemsControl
-                                    Grid.Row="0"
-                                    HorizontalAlignment="Left"
-                                    ItemsPanel="{ThemeResource WrapPanelSpacing6Template}"
-                                    ItemsSource="{Binding BirthDayAvatars}"
-                                    Visibility="{Binding BirthDayAvatars.IsEmpty, Converter={StaticResource BoolToVisibilityRevertConverter}}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <shuxcc:HorizontalCard>
-                                                <shuxcc:HorizontalCard.Left>
-                                                    <shuxc:ItemIcon
-                                                        Width="32"
-                                                        Height="32"
-                                                        Icon="{Binding Icon}"
-                                                        Quality="{Binding Quality}"/>
-                                                </shuxcc:HorizontalCard.Left>
-                                                <shuxcc:HorizontalCard.Right>
-                                                    <TextBlock Margin="6,0" Text="{Binding Name}"/>
-                                                </shuxcc:HorizontalCard.Right>
-                                            </shuxcc:HorizontalCard>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-
-                                <!--  Materials Grid  -->
-                                <ItemsControl
-                                    Grid.Row="1"
-                                    ItemsSource="{Binding Materials}">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <shuxcp:UniformPanel
-                                                ColumnSpacing="8"
-                                                MinItemWidth="160"
-                                                RowSpacing="8"/>
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border
-                                                Padding="8"
-                                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                                BorderThickness="1"
-                                                CornerRadius="8">
-                                                <StackPanel Spacing="8">
-                                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                                        <shuxc:ItemIcon
-                                                            Width="36"
-                                                            Height="36"
-                                                            Icon="{Binding Inner.Icon, Converter={StaticResource ItemIconConverter}}"
-                                                            Quality="{Binding Inner.RankLevel}"/>
-                                                        <StackPanel VerticalAlignment="Center">
-                                                            <TextBlock
-                                                                MaxWidth="100"
-                                                                Style="{StaticResource CaptionTextBlockStyle}"
-                                                                Text="{Binding Inner.Name}"
-                                                                TextTrimming="CharacterEllipsis"/>
-                                                            <TextBlock
-                                                                Opacity="0.5"
-                                                                Style="{StaticResource CaptionTextBlockStyle}"
-                                                                Text="{Binding Inner.TypeDescription}"/>
-                                                        </StackPanel>
-                                                    </StackPanel>
-                                                    <ItemsControl
-                                                        ItemsPanel="{ThemeResource WrapPanelSpacing4Template}"
-                                                        ItemsSource="{Binding Items}">
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <shuxc:ItemIcon
-                                                                    Width="32"
-                                                                    Height="32"
-                                                                    Icon="{Binding Icon}"
-                                                                    Quality="{Binding Quality}"/>
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
-                                                </StackPanel>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </Grid>
-                        </Grid>
-                    </Border>
-                </Border>
-
                 <StackPanel Spacing="12" Visibility="{Binding Announcement, Converter={StaticResource EmptyObjectToVisibilityRevertConverter}}">
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <clw:Shimmer
@@ -481,6 +319,172 @@
                         Content="{Binding Announcement.List[2]}"
                         ContentTemplate="{StaticResource AnnouncementPivotItemContentTemplate}"
                         Header="{Binding Announcement.TypeList[2].MI18NName}"/>
+                <!--  材料日历 -->
+                <PivotItem Header="{shuxm:ResourceString Name=ViewPageHomeMaterialCalendarHeader}">
+                        <StackPanel Margin="16" Spacing="16">
+                    <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}" Visibility="{Binding WeekDays, Converter={StaticResource EmptyObjectToVisibilityRevertConverter}}">
+                        <Border Padding="12" Style="{ThemeResource AcrylicBorderCardStyle}">
+                            <StackPanel Spacing="6">
+                                <clw:Shimmer Height="48" CornerRadius="{ThemeResource ControlCornerRadius}"/>
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <clw:Shimmer
+                                        Grid.Column="0"
+                                        Height="52"
+                                        CornerRadius="{ThemeResource ControlCornerRadius}"/>
+                                    <clw:Shimmer
+                                        Grid.Column="1"
+                                        Height="52"
+                                        CornerRadius="{ThemeResource ControlCornerRadius}"/>
+                                    <clw:Shimmer
+                                        Grid.Column="2"
+                                        Height="52"
+                                        CornerRadius="{ThemeResource ControlCornerRadius}"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+    
+                    <!--  Calendar  -->
+                    <Border
+                        cw:Effects.Shadow="{ThemeResource CompatCardShadow}"
+                        Visibility="{Binding WeekDays, Converter={StaticResource EmptyObjectToVisibilityConverter}}">
+                        <Border Padding="12" Style="{ThemeResource AcrylicBorderCardStyle}">
+                            <Grid RowSpacing="6">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+    
+                                <cww:Segmented
+                                    Grid.Row="0"
+                                    Height="48"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding WeekDays}"
+                                    Style="{ThemeResource DefaultSegmentedStyle}">
+                                    <cww:Segmented.ItemTemplate>
+                                        <DataTemplate x:DataType="shvc:CalendarDay">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+                                                <TextBlock
+                                                    Grid.Row="0"
+                                                    HorizontalAlignment="Center"
+                                                    Text="{Binding DayInMonth}"/>
+                                                <TextBlock
+                                                    Grid.Row="1"
+                                                    HorizontalAlignment="Center"
+                                                    Opacity="0.7"
+                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                    Text="{Binding DayName}"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </cww:Segmented.ItemTemplate>
+                                </cww:Segmented>
+    
+                                <Grid
+                                    Grid.Row="1"
+                                    DataContext="{Binding WeekDays.CurrentItem, FallbackValue={x:Null}}"
+                                    RowSpacing="6">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+    
+                                    <!--  Birthday avatars  -->
+                                    <ItemsControl
+                                        Grid.Row="0"
+                                        HorizontalAlignment="Left"
+                                        ItemsPanel="{ThemeResource WrapPanelSpacing6Template}"
+                                        ItemsSource="{Binding BirthDayAvatars}"
+                                        Visibility="{Binding BirthDayAvatars.IsEmpty, Converter={StaticResource BoolToVisibilityRevertConverter}}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <shuxcc:HorizontalCard>
+                                                    <shuxcc:HorizontalCard.Left>
+                                                        <shuxc:ItemIcon
+                                                            Width="32"
+                                                            Height="32"
+                                                            Icon="{Binding Icon}"
+                                                            Quality="{Binding Quality}"/>
+                                                    </shuxcc:HorizontalCard.Left>
+                                                    <shuxcc:HorizontalCard.Right>
+                                                        <TextBlock Margin="6,0" Text="{Binding Name}"/>
+                                                    </shuxcc:HorizontalCard.Right>
+                                                </shuxcc:HorizontalCard>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+    
+                                    <!--  Materials Grid  -->
+                                    <ItemsControl
+                                        Grid.Row="1"
+                                        ItemsSource="{Binding Materials}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <shuxcp:UniformPanel
+                                                    ColumnSpacing="8"
+                                                    MinItemWidth="160"
+                                                    RowSpacing="8"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border
+                                                    Padding="8"
+                                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="8">
+                                                    <StackPanel Spacing="8">
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <shuxc:ItemIcon
+                                                                Width="36"
+                                                                Height="36"
+                                                                Icon="{Binding Inner.Icon, Converter={StaticResource ItemIconConverter}}"
+                                                                Quality="{Binding Inner.RankLevel}"/>
+                                                            <StackPanel VerticalAlignment="Center">
+                                                                <TextBlock
+                                                                    MaxWidth="100"
+                                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                                    Text="{Binding Inner.Name}"
+                                                                    TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock
+                                                                    Opacity="0.5"
+                                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                                    Text="{Binding Inner.TypeDescription}"/>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                        <ItemsControl
+                                                            ItemsPanel="{ThemeResource WrapPanelSpacing4Template}"
+                                                            ItemsSource="{Binding Items}">
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <shuxc:ItemIcon
+                                                                        Width="32"
+                                                                        Height="32"
+                                                                        Icon="{Binding Icon}"
+                                                                        Quality="{Binding Quality}"/>
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Border>
+                        </StackPanel>
+                </PivotItem>
                 </Pivot>
             </StackPanel>
         </ScrollViewer>

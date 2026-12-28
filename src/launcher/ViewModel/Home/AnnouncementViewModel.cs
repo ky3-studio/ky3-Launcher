@@ -44,7 +44,13 @@ internal sealed partial class AnnouncementViewModel : Abstraction.ViewModel, IRe
     public partial AnnouncementViewModel(IServiceProvider serviceProvider);
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AnnouncementPivotSelectedIndex))]
     public partial AnnouncementWrapper? Announcement { get; set; }
+
+    /// <summary>
+    /// 资讯 Tab 固定在首位，服务端无内容时该 Tab 折叠，此时选中项顺延到下一个可见 Tab，避免内容区空白
+    /// </summary>
+    public int AnnouncementPivotSelectedIndex => Announcement is { PicAnnouncements.Length: > 0 } ? 0 : 1;
 
     [ObservableProperty]
     public partial string GreetingText { get; set; } = SH.ViewPageHomeGreetingTextDefault;

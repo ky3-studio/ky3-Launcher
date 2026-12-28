@@ -149,6 +149,65 @@
                 </ItemsControl.ItemsPanel>
             </ItemsControl>
         </DataTemplate>
+
+        <!--  资讯  -->
+        <DataTemplate x:Key="AnnouncementPicTemplate" x:DataType="shwhhca:Announcement">
+            <ItemContainer cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
+                <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}" Style="{StaticResource AcrylicBorderCardStyle}">
+                    <Border cw:UIElementExtensions.ClipToBounds="True" CornerRadius="{ThemeResource ControlCornerRadius}">
+                        <Border
+                            x:Name="ImageZoomBorder"
+                            Margin="-4"
+                            cw:VisualExtensions.NormalizedCenterPoint="0.5">
+                            <cww:ConstrainedBox AspectRatio="2036:956">
+                                <shuxci:CachedImage
+                                    VerticalAlignment="Center"
+                                    Source="{Binding Img}"
+                                    Stretch="UniformToFill"/>
+                            </cww:ConstrainedBox>
+                            <cwa:Explicit.Animations>
+                                <cwa:AnimationSet x:Name="ImageZoomInAnimation">
+                                    <shuxma:ImageZoomInAnimation/>
+                                </cwa:AnimationSet>
+                                <cwa:AnimationSet x:Name="ImageZoomOutAnimation">
+                                    <shuxma:ImageZoomOutAnimation/>
+                                </cwa:AnimationSet>
+                            </cwa:Explicit.Animations>
+                        </Border>
+                    </Border>
+
+                    <mxi:Interaction.Behaviors>
+                        <mxi:EventTriggerBehavior EventName="Tapped">
+                            <shuxba:ShowWebView2WindowAction>
+                                <shuxba:ShowWebView2WindowAction.ContentProvider>
+                                    <shuxvww:AnnouncementWebView2ContentProvider Announcement="{Binding}"/>
+                                </shuxba:ShowWebView2WindowAction.ContentProvider>
+                            </shuxba:ShowWebView2WindowAction>
+                        </mxi:EventTriggerBehavior>
+                        <mxi:EventTriggerBehavior EventName="PointerEntered">
+                            <shuxba:StartAnimationActionNoThrow Animation="{Binding ElementName=ImageZoomInAnimation}" TargetObject="{Binding ElementName=ImageZoomBorder}"/>
+                        </mxi:EventTriggerBehavior>
+                        <mxi:EventTriggerBehavior EventName="PointerExited">
+                            <shuxba:StartAnimationActionNoThrow Animation="{Binding ElementName=ImageZoomOutAnimation}" TargetObject="{Binding ElementName=ImageZoomBorder}"/>
+                        </mxi:EventTriggerBehavior>
+                    </mxi:Interaction.Behaviors>
+                </Border>
+            </ItemContainer>
+        </DataTemplate>
+
+        <DataTemplate x:Key="AnnouncementPicPivotItemContentTemplate" x:DataType="shwhhca:AnnouncementWrapper">
+            <ItemsControl ItemTemplate="{StaticResource AnnouncementPicTemplate}" ItemsSource="{Binding PicAnnouncements}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <shuxcp:UniformPanel
+                            Margin="16"
+                            ColumnSpacing="12"
+                            MinItemWidth="520"
+                            RowSpacing="12"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </DataTemplate>
     </shuxc:ScopedPage.Resources>
 
     <Grid>
@@ -401,8 +460,15 @@
                     x:Name="GameAnnouncementPivot"
                     Margin="-16"
                     x:Load="False"
+                    SelectedIndex="{Binding AnnouncementPivotSelectedIndex}"
                     Style="{ThemeResource CardPivotStyle}"
                     Transitions="{ThemeResource EntranceThemeTransitions}">
+                    <!--  资讯固定首位, 无内容时折叠且选中项顺延  -->
+                    <PivotItem
+                        Content="{Binding Announcement}"
+                        ContentTemplate="{StaticResource AnnouncementPicPivotItemContentTemplate}"
+                        Header="{Binding Announcement.PicTypeName}"
+                        Visibility="{Binding Announcement.PicAnnouncements.IsEmpty, Converter={StaticResource BoolToVisibilityRevertConverter}}"/>
                     <PivotItem
                         Content="{Binding Announcement.List[1]}"
                         ContentTemplate="{StaticResource AnnouncementPivotItemContentTemplate}"

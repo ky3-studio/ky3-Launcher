@@ -98,8 +98,9 @@ internal sealed partial class AnnouncementWebView2ContentProvider : DependencyOb
         }
 
         string content = announcement.Content;
+        bool isPic = string.IsNullOrWhiteSpace(content) && !string.IsNullOrWhiteSpace(announcement.Img);
 
-        if (string.IsNullOrWhiteSpace(content))
+        if (string.IsNullOrWhiteSpace(content) && !isPic)
         {
             return null;
         }
@@ -121,6 +122,13 @@ internal sealed partial class AnnouncementWebView2ContentProvider : DependencyOb
             content = contentBuilder.ToString();
         }
 
+        // 资讯卡片: 无正文, 以 img 字段的大图作为主体
+        string titleHtml = string.IsNullOrWhiteSpace(announcement.Title) ? string.Empty : $"<h3>{announcement.Title}</h3>";
+        string bannerHtml = string.IsNullOrWhiteSpace(announcement.Banner) ? string.Empty : $"<img src=\"{announcement.Banner}\"/><br>";
+        string body = isPic
+            ? $"<img src=\"{announcement.Img}\"/>"
+            : $"{bannerHtml}{content}";
+
         string document = $$"""
             <!DOCTYPE html>
             <html>
@@ -141,10 +149,8 @@ internal sealed partial class AnnouncementWebView2ContentProvider : DependencyOb
             </head>
 
             <body style="{{(isDarkMode ? "color:rgba(255,255,255,1)" : "color:rgba(0,0,0,1)")}}; background-color: transparent;">
-                <h3>{{announcement.Title}}</h3>
-                <img src="{{announcement.Banner}}"/>
-                <br>
-                {{content}}
+                {{titleHtml}}
+                {{body}}
             </body>
 
             </html>

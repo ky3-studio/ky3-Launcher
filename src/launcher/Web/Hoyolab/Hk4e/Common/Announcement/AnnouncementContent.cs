@@ -28,4 +28,10 @@ internal class AnnouncementContent
 
     [JsonPropertyName("lang")]
     public string Lang { get; set; } = default!;
+
+    [JsonPropertyName("img")]
+    public string Img { get; set; } = string.Empty;
+
+    [JsonPropertyName("href")]
+    public string Href { get; set; } = string.Empty;
 }

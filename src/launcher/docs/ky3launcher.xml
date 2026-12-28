@@ -3695,6 +3695,11 @@
         <member name="P:Launcher.ViewModel.Home.AnnouncementViewModel.Announcement">
             <inheritdoc/>
         </member>
+        <member name="P:Launcher.ViewModel.Home.AnnouncementViewModel.AnnouncementPivotSelectedIndex">
+            <summary>
+            资讯 Tab 固定在首位，服务端无内容时该 Tab 折叠，此时选中项顺延到下一个可见 Tab，避免内容区空白
+            </summary>
+        </member>
         <member name="P:Launcher.ViewModel.Home.AnnouncementViewModel.GreetingText">
             <inheritdoc/>
         </member>
@@ -4559,6 +4564,16 @@
             服务器时间与本地时间的差值（用于校准时间）
             </summary>
         </member>
+        <member name="T:Launcher.Web.Hoyolab.Hk4e.Common.Announcement.AnnouncementPicListWrapper">
+            <summary>
+            资讯分组 (data.pic_list[])，子分组字段是 type_list 而非 list
+            </summary>
+        </member>
+        <member name="T:Launcher.Web.Hoyolab.Hk4e.Common.Announcement.AnnouncementPicTypeWrapper">
+            <summary>
+            资讯子分组 (data.pic_list[].type_list[])
+            </summary>
+        </member>
         <member name="T:Launcher.Web.Hoyolab.Hk4e.Common.Announcement.AnnouncementType">
             <summary>
             公告类型
@@ -4577,6 +4592,21 @@
         <member name="P:Launcher.Web.Hoyolab.Hk4e.Common.Announcement.AnnouncementType.MI18NName">
             <summary>
             国际化名称
+            </summary>
+        </member>
+        <member name="P:Launcher.Web.Hoyolab.Hk4e.Common.Announcement.AnnouncementWrapper.PicList">
+            <summary>
+            资讯 (图片型卡片) 分组，与公告 List 并列的独立通道
+            </summary>
+        </member>
+        <member name="P:Launcher.Web.Hoyolab.Hk4e.Common.Announcement.AnnouncementWrapper.PicTypeName">
+            <summary>
+            资讯 Tab 名称，由服务端按区服语言返回 (国服「资讯」/ 国际服「News」)
+            </summary>
+        </member>
+        <member name="P:Launcher.Web.Hoyolab.Hk4e.Common.Announcement.AnnouncementWrapper.PicAnnouncements">
+            <summary>
+            扁平化后的资讯条目 (pic_list[].type_list[].list[])
             </summary>
         </member>
         <member name="P:Launcher.Web.Hoyolab.Hk4e.Common.Announcement.AnnouncementWrapper.ServerTimeOffset">
@@ -14194,6 +14224,9 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Announcement">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Announcement" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AnnouncementPivotSelectedIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AnnouncementPivotSelectedIndex" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.GreetingText">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "GreetingText" generated properties.</summary>

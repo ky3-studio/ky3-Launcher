@@ -12,25 +12,48 @@ updates:
     directory: "/src/launcher"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 20
+    open-pull-requests-limit: 10
     labels:
       - "dependencies"
+    groups:
+      community-toolkit:
+        patterns:
+          - "CommunityToolkit.*"
+      extensions-and-runtime:
+        patterns:
+          - "Microsoft.Extensions.*"
+          - "System.*"
     ignore:
-      # Pipe protocol is coupled to YaeNamedPipeServer, bump manually.
       - dependency-name: "Yae.Lib"
+      - dependency-name: "SQLitePCLRaw.bundle_e_sqlite3"
+      - update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: "nuget"
     directory: "/src/SourceGeneration"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
     labels:
       - "dependencies"
+    ignore:
+      - dependency-name: "Microsoft.CodeAnalysis*"
+      - dependency-name: "System.Text.Json"
+      - dependency-name: "System.Text.Encodings.Web"
+      - dependency-name: "Microsoft.Bcl.AsyncInterfaces"
+      - update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: "nuget"
     directory: "/tests/ky3launcher.Tests"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
     labels:
       - "dependencies"
+    groups:
+      test-stack:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "NSubstitute"

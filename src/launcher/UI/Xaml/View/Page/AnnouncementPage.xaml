@@ -219,81 +219,189 @@
             </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" Spacing="12" Visibility="{Binding Announcement, Converter={StaticResource EmptyObjectToVisibilityRevertConverter}}">
-                    <StackPanel Orientation="Horizontal" Spacing="16">
-                        <clw:Shimmer
-                            Width="72"
-                            Height="16"
-                            CornerRadius="8"/>
-                        <clw:Shimmer
-                            Width="72"
-                            Height="16"
-                            CornerRadius="8"/>
-                        <clw:Shimmer
-                            Width="72"
-                            Height="16"
-                            CornerRadius="8"/>
-                    </StackPanel>
+                    <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
+                        <Grid MinHeight="46" Style="{ThemeResource AcrylicSecondaryGridCardStyle}">
+                            <StackPanel
+                                Margin="16,0"
+                                Orientation="Horizontal"
+                                Spacing="25">
+                                <clw:Shimmer
+                                    Width="34"
+                                    Height="14"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="3"/>
+                                <clw:Shimmer
+                                    Width="34"
+                                    Height="14"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="3"
+                                    Opacity="0.5"/>
+                                <clw:Shimmer
+                                    Width="34"
+                                    Height="14"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="3"
+                                    Opacity="0.5"/>
+                                <clw:Shimmer
+                                    Width="62"
+                                    Height="14"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="3"
+                                    Opacity="0.5"/>
+                                <clw:Shimmer
+                                    Width="68"
+                                    Height="14"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="3"
+                                    Opacity="0.5"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
                     <shuxcp:UniformPanel
                         ColumnSpacing="12"
                         MinItemWidth="300"
                         RowSpacing="12">
-                        <Border Style="{ThemeResource AcrylicBorderCardStyle}">
-                            <StackPanel>
-                                <cww:ConstrainedBox AspectRatio="1080:390">
-                                    <clw:Shimmer CornerRadius="8,8,0,0"/>
-                                </cww:ConstrainedBox>
-                                <StackPanel Margin="8" Spacing="8">
-                                    <clw:Shimmer
-                                        Width="180"
-                                        Height="16"
-                                        HorizontalAlignment="Left"
-                                        CornerRadius="8"/>
-                                    <clw:Shimmer
-                                        Width="120"
-                                        Height="12"
-                                        HorizontalAlignment="Left"
-                                        CornerRadius="6"/>
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{ThemeResource AcrylicBorderCardStyle}">
-                            <StackPanel>
-                                <cww:ConstrainedBox AspectRatio="1080:390">
-                                    <clw:Shimmer CornerRadius="8,8,0,0"/>
-                                </cww:ConstrainedBox>
-                                <StackPanel Margin="8" Spacing="8">
-                                    <clw:Shimmer
-                                        Width="210"
-                                        Height="16"
-                                        HorizontalAlignment="Left"
-                                        CornerRadius="8"/>
-                                    <clw:Shimmer
-                                        Width="140"
-                                        Height="12"
-                                        HorizontalAlignment="Left"
-                                        CornerRadius="6"/>
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{ThemeResource AcrylicBorderCardStyle}">
-                            <StackPanel>
-                                <cww:ConstrainedBox AspectRatio="1080:390">
-                                    <clw:Shimmer CornerRadius="8,8,0,0"/>
-                                </cww:ConstrainedBox>
-                                <StackPanel Margin="8" Spacing="8">
-                                    <clw:Shimmer
-                                        Width="160"
-                                        Height="16"
-                                        HorizontalAlignment="Left"
-                                        CornerRadius="8"/>
-                                    <clw:Shimmer
-                                        Width="110"
-                                        Height="12"
-                                        HorizontalAlignment="Left"
-                                        CornerRadius="6"/>
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
+                        <ItemContainer cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
+                            <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}" Style="{StaticResource AcrylicBorderCardStyle}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition Height="auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Border
+                                        VerticalAlignment="Top"
+                                        cw:UIElementExtensions.ClipToBounds="True"
+                                        CornerRadius="{ThemeResource ControlCornerRadiusTop}">
+                                        <cww:ConstrainedBox AspectRatio="1080:390">
+                                            <clw:Shimmer/>
+                                        </cww:ConstrainedBox>
+                                    </Border>
+                                    <StackPanel
+                                        Grid.Row="1"
+                                        Margin="4"
+                                        Padding="4"
+                                        Spacing="6">
+                                        <clw:Shimmer
+                                            Width="180"
+                                            Height="20"
+                                            HorizontalAlignment="Left"
+                                            CornerRadius="4"/>
+                                        <clw:Shimmer
+                                            Width="120"
+                                            Height="14"
+                                            HorizontalAlignment="Left"
+                                            CornerRadius="4"
+                                            Opacity="0.6"/>
+                                        <StackPanel Spacing="4">
+                                            <clw:Shimmer
+                                                Height="3"
+                                                CornerRadius="2"
+                                                Opacity="0.45"/>
+                                            <clw:Shimmer
+                                                Width="140"
+                                                Height="12"
+                                                HorizontalAlignment="Left"
+                                                CornerRadius="4"
+                                                Opacity="0.45"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </ItemContainer>
+                        <ItemContainer cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
+                            <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}" Style="{StaticResource AcrylicBorderCardStyle}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition Height="auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Border
+                                        VerticalAlignment="Top"
+                                        cw:UIElementExtensions.ClipToBounds="True"
+                                        CornerRadius="{ThemeResource ControlCornerRadiusTop}">
+                                        <cww:ConstrainedBox AspectRatio="1080:390">
+                                            <clw:Shimmer/>
+                                        </cww:ConstrainedBox>
+                                    </Border>
+                                    <StackPanel
+                                        Grid.Row="1"
+                                        Margin="4"
+                                        Padding="4"
+                                        Spacing="6">
+                                        <clw:Shimmer
+                                            Width="210"
+                                            Height="20"
+                                            HorizontalAlignment="Left"
+                                            CornerRadius="4"/>
+                                        <clw:Shimmer
+                                            Width="140"
+                                            Height="14"
+                                            HorizontalAlignment="Left"
+                                            CornerRadius="4"
+                                            Opacity="0.6"/>
+                                        <StackPanel Spacing="4">
+                                            <clw:Shimmer
+                                                Height="3"
+                                                CornerRadius="2"
+                                                Opacity="0.45"/>
+                                            <clw:Shimmer
+                                                Width="110"
+                                                Height="12"
+                                                HorizontalAlignment="Left"
+                                                CornerRadius="4"
+                                                Opacity="0.45"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </ItemContainer>
+                        <ItemContainer cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
+                            <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}" Style="{StaticResource AcrylicBorderCardStyle}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition Height="auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Border
+                                        VerticalAlignment="Top"
+                                        cw:UIElementExtensions.ClipToBounds="True"
+                                        CornerRadius="{ThemeResource ControlCornerRadiusTop}">
+                                        <cww:ConstrainedBox AspectRatio="1080:390">
+                                            <clw:Shimmer/>
+                                        </cww:ConstrainedBox>
+                                    </Border>
+                                    <StackPanel
+                                        Grid.Row="1"
+                                        Margin="4"
+                                        Padding="4"
+                                        Spacing="6">
+                                        <clw:Shimmer
+                                            Width="160"
+                                            Height="20"
+                                            HorizontalAlignment="Left"
+                                            CornerRadius="4"/>
+                                        <clw:Shimmer
+                                            Width="110"
+                                            Height="14"
+                                            HorizontalAlignment="Left"
+                                            CornerRadius="4"
+                                            Opacity="0.6"/>
+                                        <StackPanel Spacing="4">
+                                            <clw:Shimmer
+                                                Height="3"
+                                                CornerRadius="2"
+                                                Opacity="0.45"/>
+                                            <clw:Shimmer
+                                                Width="150"
+                                                Height="12"
+                                                HorizontalAlignment="Left"
+                                                CornerRadius="4"
+                                                Opacity="0.45"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </ItemContainer>
                     </shuxcp:UniformPanel>
                 </StackPanel>
 

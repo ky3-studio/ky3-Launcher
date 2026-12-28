@@ -59,9 +59,15 @@ internal sealed partial class StandardView : ContentControl
         {
             VisualStateManager.GoToState(this, "Show", true);
         }
-        else
+        else if (EmptyContent is not null)
         {
             VisualStateManager.GoToState(this, "Empty", true);
+        }
+        else
+        {
+            // ContentPresenter falls back to DataContext when Content is null, which would
+            // feed the ViewModel into the visual tree and fail with E_INVALIDARG.
+            VisualStateManager.GoToState(this, "Hide", true);
         }
     }
 }

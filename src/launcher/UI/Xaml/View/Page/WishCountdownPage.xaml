@@ -106,10 +106,6 @@
     </Page.Resources>
 
     <Grid>
-        <shuxc:Loading
-            CornerRadius="{ThemeResource ControlCornerRadius}"
-            IsLoading="{Binding IsInitialized, Converter={StaticResource BoolNegationConverter}}"
-            Style="{ThemeResource DefaultLoadingViewStyle}"/>
         <Border Background="{ThemeResource PageOverlayMaskColorBrush}"/>
         <Grid Padding="16" RowSpacing="12">
             <Grid.RowDefinitions>

@@ -3,9 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:clw="using:CommunityToolkit.Labs.WinUI"
     xmlns:cw="using:CommunityToolkit.WinUI"
-    xmlns:shuxc="using:Launcher.UI.Xaml.Control"
-    xmlns:shuxci="using:Launcher.UI.Xaml.Control.Image"
-    xmlns:shuxm="using:Launcher.UI.Xaml.Markup">
+    xmlns:shuxc="using:Launcher.UI.Xaml.Control">
 
     <Style BasedOn="{StaticResource DefaultLoadingStyle}" TargetType="shuxc:Loading"/>
 
@@ -83,39 +81,6 @@
         </Setter>
         <Setter Property="VerticalAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
-    </Style>
-
-    <Style
-        x:Key="DefaultLoadingViewStyle"
-        BasedOn="{StaticResource DefaultLoadingStyle}"
-        TargetType="shuxc:Loading">
-        <Setter Property="ContentTemplate">
-            <Setter.Value>
-                <DataTemplate>
-                    <Grid>
-                        <clw:Shimmer
-                            cw:FrameworkElementExtensions.AncestorType="shuxc:Loading"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            IsActive="{TemplateBinding IsLoading}"
-                            Duration="0:0:1"/>
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <shuxci:CachedImage
-                                Width="120"
-                                Height="120"
-                                Source="{StaticResource UI_EmotionIcon272}"/>
-                            <TextBlock
-                                Margin="0,16,0,0"
-                                HorizontalAlignment="Center"
-                                Style="{StaticResource SubtitleTextBlockStyle}"
-                                Text="{shuxm:ResourceString Name=ViewControlLoadingText}"/>
-                        </StackPanel>
-                    </Grid>
-                </DataTemplate>
-            </Setter.Value>
-        </Setter>
-        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-        <Setter Property="IsHitTestVisible" Value="False"/>
-        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
     </Style>
 
     <Style

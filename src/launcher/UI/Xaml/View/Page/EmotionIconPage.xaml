@@ -39,12 +39,6 @@
     <Grid>
         <Border Background="{ThemeResource PageOverlayMaskColorBrush}"/>
         <shuxc:StandardView ShowCondition="{Binding EmotionIcons, Converter={StaticResource EmptyObjectToBoolConverter}}">
-            <shuxc:StandardView.EmptyContent>
-                <shuxc:Loading
-                    IsLoading="{Binding EmotionIcons, Converter={StaticResource EmptyObjectToBoolRevertConverter}}"
-                    Style="{ThemeResource DefaultLoadingViewStyle}"/>
-            </shuxc:StandardView.EmptyContent>
-
             <Border Margin="16" cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                 <Border Style="{ThemeResource AcrylicBorderCardStyle}">
                     <Grid>

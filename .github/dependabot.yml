@@ -15,9 +15,9 @@ updates:
     open-pull-requests-limit: 20
     labels:
       - "dependencies"
-    ignore-deps:
-      - package-name: "Yae.Lib"
-        reason: "Pipe protocol is coupled to YaeNamedPipeServer, bump manually"
+    ignore:
+      # Pipe protocol is coupled to YaeNamedPipeServer, bump manually.
+      - dependency-name: "Yae.Lib"
 
   - package-ecosystem: "nuget"
     directory: "/src/SourceGeneration"

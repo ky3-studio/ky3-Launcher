@@ -100,9 +100,6 @@
     <Grid>
         <Border Background="{ThemeResource PageOverlayMaskColorBrush}"/>
         <shuxc:StandardView ShowCondition="{Binding Quests, Converter={StaticResource EmptyObjectToBoolConverter}}">
-            <shuxc:StandardView.EmptyContent>
-                <shuxc:Loading IsLoading="{Binding Quests, Converter={StaticResource EmptyObjectToBoolRevertConverter}}" Style="{ThemeResource DefaultLoadingViewStyle}"/>
-            </shuxc:StandardView.EmptyContent>
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>

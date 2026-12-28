@@ -132,9 +132,6 @@
     </Page.Resources>
 
     <shuxc:StandardView ShowCondition="{Binding Weapons, Converter={StaticResource EmptyObjectToBoolConverter}}">
-        <shuxc:StandardView.EmptyContent>
-            <shuxc:Loading IsLoading="{Binding Weapons, Converter={StaticResource EmptyObjectToBoolRevertConverter}}" Style="{ThemeResource DefaultLoadingViewStyle}"/>
-        </shuxc:StandardView.EmptyContent>
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
